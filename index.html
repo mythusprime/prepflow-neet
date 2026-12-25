@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrepFlow — Yakeen NEET 2.0 2027</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --green-bg: #dcfce7;
+    --green-tx: #166534;
+    --green-bd: #86efac;
+    --orange-bg: #ffedd5;
+    --orange-tx: #9a3412;
+    --orange-bd: #fdba74;
+    --red-bg: #fee2e2;
+    --red-tx: #991b1b;
+    --red-bd: #fca5a5;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.12);
+    --radius: 16px;
+  }
+
+  /* Dark Mode Theme */
+  body.dark-mode {
+    --bg: #0b1120;
+    --card: #111827;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #1e293b;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --green-bg: rgba(22, 163, 74, 0.18);
+    --green-tx: #86efac;
+    --green-bd: rgba(34, 197, 94, 0.35);
+    --orange-bg: rgba(234, 88, 12, 0.18);
+    --orange-tx: #fdba74;
+    --orange-bd: rgba(249, 115, 22, 0.35);
+    --red-bg: rgba(220, 38, 38, 0.18);
+    --red-tx: #fca5a5;
+    --red-bd: rgba(239, 68, 68, 0.35);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.55);
+  }
+  body.dark-mode .app-header,
+  body.dark-mode .bottom-nav { background: rgba(17, 24, 39, 0.96); }
+  body.dark-mode .quote-card,
+  body.dark-mode .subject-box,
+  body.dark-mode .tracker-item,
+  body.dark-mode .ch-card,
+  body.dark-mode .rich-alert,
+  body.dark-mode .drawer,
+  body.dark-mode .modal,
+  body.dark-mode .btn-outline,
+  body.dark-mode .dev-footer span,
+  body.dark-mode .ai-box input,
+  body.dark-mode .field input,
+  body.dark-mode .field select {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  body.dark-mode .slot.done {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #64748b !important;
+  }
+  body.dark-mode .edit-btn {
+    background: rgba(15, 23, 42, 0.75);
+    color: #f8fafc;
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+  body.dark-mode .badge { border-color: #111827; }
+
+  /* NTA CBT Test Styles */
+  .cbt-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 200;
+    overflow-y: auto;
+    padding: 14px;
+  }
+  .cbt-overlay.open { display: block; animation: fadeInUp 0.2s ease; }
+  .cbt-topbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 1040px;
+    margin: 0 auto 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .cbt-timer {
+    background: #0f172a;
+    color: #f8fafc;
+    font-weight: 900;
+    font-size: 16px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .cbt-timer.low { background: #dc2626; }
+  .cbt-layout {
+    max-width: 1040px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 14px;
+  }
+  @media (max-width: 780px) { .cbt-layout { grid-template-columns: 1fr; } }
+  .cbt-qcard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .cbt-qmeta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .cbt-qtext { font-size: 15px; font-weight: 700; line-height: 1.5; margin-bottom: 16px; }
+  .cbt-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 600;
+    background: var(--bg);
+    transition: all 0.15s;
+  }
+  .cbt-opt.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .cbt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .cbt-palette {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+    height: fit-content;
+  }
+  .pal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 12px 0; }
+  .pal-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 8px;
+    height: 36px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pal-btn.cur { outline: 2px solid var(--primary); }
+  .pal-btn.ans { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .pal-btn.rev { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+  .pal-btn.notans { background: #ef4444; color: #fff; border-color: #ef4444; }
+  .pal-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .pal-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; }
+  .test-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: var(--bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .test-item strong { font-size: 13.5px; font-weight: 800; display: block; }
+  .test-item small { font-size: 11.5px; font-weight: 600; color: var(--muted); display: block; margin-top: 2px; }
+  .test-date-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 99px;
+    display: inline-block;
+    margin-top: 5px;
+  }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 92px;
+    line-height: 1.45;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes pulseTick {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.06); opacity: 0.85; }
+  }
+  @keyframes checkPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.24); }
+    100% { transform: scale(1); }
+  }
+
+  /* Header */
+  .app-header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-sm);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+  }
+  .brand p {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .hdr-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .icon-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 7px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+  }
+  .icon-btn:hover { background: var(--primary-soft); border-color: #bfdbfe; }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn .btn-txt { display: none; }
+  @media (min-width: 600px) {
+    .icon-btn .btn-txt { display: inline; font-size: 12px; }
+  }
+  .badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    min-width: 19px;
+    height: 19px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    padding: 0 4px;
+  }
+  .hidden-input { display: none; }
+
+  /* Main Container */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .tab-section { display: none; }
+  .tab-section.active {
+    display: block;
+    animation: fadeInUp 0.28s ease both;
+  }
+
+  /* Hero Countdown Card */
+  .hero-countdown {
+    background: linear-gradient(135deg, #6d28d9, #7c3aed, #9333ea);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 12px 28px rgba(109, 40, 217, 0.28);
+    position: relative;
+    overflow: hidden;
+    color: #ffffff;
+  }
+  .hero-countdown::before {
+    content: "";
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-title-group .hero-kicker {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #fde047;
+  }
+  .hero-title-group h2 {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-top: 2px;
+  }
+  .hero-title-group .hero-date {
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .switcher-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(8px);
+    padding: 6px 8px;
+    border-radius: 12px;
+    flex-wrap: wrap;
+  }
+  .switcher-box select {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #4c1d95;
+    cursor: pointer;
+    outline: none;
+  }
+  .hero-timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 500px) {
+    .hero-timer { gap: 8px; }
+  }
+  .time-unit {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(6px);
+    border-radius: 14px;
+    padding: 14px 8px;
+    text-align: center;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .time-unit:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .time-num {
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-unit.seconds .time-num {
+    color: #ef4444;
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.45);
+    animation: pulseTick 1s ease-in-out infinite;
+  }
+  .time-lbl {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.88);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-top: 6px;
+  }
+
+  /* Bold Light Quote Card */
+  .quote-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 6px solid #2563eb;
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .quote-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  }
+  .quote-badge {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #2563eb;
+    margin-bottom: 6px;
+  }
+  .quote-card blockquote {
+    font-size: clamp(16px, 2.6vw, 20px);
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.38;
+    letter-spacing: -0.2px;
+  }
+  .quote-author {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Holiday Banner */
+  .holiday-banner {
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border: 1px solid #f59e0b;
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+    box-shadow: var(--shadow-sm);
+  }
+  .holiday-banner.regular {
+    border-color: #93c5fd;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    color: #1e3a8a;
+  }
+  .holiday-banner strong { font-size: 14px; font-weight: 900; display: block; }
+  .holiday-banner p { font-size: 12px; font-weight: 600; margin-top: 2px; }
+
+  /* Generic Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .card-head h2 {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--text);
+  }
+  .sub {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* Buttons */
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .btn:hover { background: var(--primary-hover); }
+  .btn:active { transform: scale(0.95); }
+  .btn-outline {
+    background: #fff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+  }
+  .btn-outline:hover { background: var(--bg); }
+  .btn-outline:active { transform: scale(0.95); }
+  .btn-danger {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Stats & Grids */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 480px) {
+    .stats-row { grid-template-columns: 1fr; }
+  }
+  .stat-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .stat-pill .lbl { font-size: 11px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
+  .stat-pill .val { font-size: 17px; font-weight: 900; color: var(--text); margin-top: 3px; }
+
+  .subject-box {
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--sub-color, #2563eb);
+    border-radius: 12px;
+    padding: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  }
+  .subject-box:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--sub-color, #2563eb);
+  }
+  .subject-box .sb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .subject-box .sb-name {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--sub-color, #2563eb);
+  }
+  .subject-box .sb-teacher {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .subject-box .sb-topic {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .subject-box .sb-meta {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 680px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .summary-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .summary-card:hover { transform: translateY(-2px); border-color: #60a5fa; }
+
+  /* Routine Slots */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 99px; display: inline-block; }
+
+  .slot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 1px solid transparent;
+    transition: transform 0.15s, opacity 0.18s, background 0.18s;
+  }
+  .slot:hover { transform: translateX(3px); }
+  .slot.break { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-tx); }
+  .slot.class { background: var(--orange-bg); border-color: var(--orange-bd); color: var(--orange-tx); }
+  .slot.study { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+  .slot.done {
+    background: #e2e8f0 !important;
+    border-color: #cbd5e1 !important;
+    color: #64748b !important;
+    opacity: 0.78;
+  }
+  .slot.done .slot-title { text-decoration: line-through; }
+  .slot input[type="checkbox"] {
+    width: 19px; height: 19px; cursor: pointer; accent-color: var(--primary); flex-shrink: 0;
+  }
+  .slot input[type="checkbox"]:checked { animation: checkPop 0.25s ease; }
+  .slot-info { flex: 1; min-width: 0; }
+  .slot-time { font-size: 11px; font-weight: 800; opacity: 0.9; }
+  .slot-title { font-size: 13px; font-weight: 800; margin-top: 2px; word-wrap: break-word; }
+  .edit-btn {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.12s;
+  }
+  .edit-btn:active { transform: scale(0.92); }
+
+  /* Inline AI Panel */
+  .ai-panel {
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: 14px;
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+  }
+  .ai-panel label {
+    font-size: 12px;
+    font-weight: 900;
+    color: #1d4ed8;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .ai-box { display: flex; gap: 8px; }
+  .ai-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #fff;
+    outline: none;
+  }
+  .ai-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .ai-reply {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1d4ed8;
+    margin-top: 8px;
+  }
+
+  /* Rich Alert Cards with 16:9 Thumbnails */
+  .rich-alert {
+    display: flex;
+    gap: 11px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: var(--text);
+    background: #fff;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .rich-alert:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+    box-shadow: var(--shadow-sm);
+  }
+  .alert-thumb-wrap {
+    width: 118px;
+    height: 66px;
+    border-radius: 9px;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+    background: #0f172a;
+  }
+  .alert-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .alert-body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .alert-meta-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+  .mini-dp { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .alert-source { font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .alert-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Channel Cards with DPs */
+  .ch-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    text-decoration: none;
+    color: var(--text);
+    background: #fff;
+    transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .ch-card:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+    box-shadow: var(--shadow-sm);
+  }
+  .ch-dp {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid #e2e8f0;
+  }
+  .ch-dp.tg { border-color: #38bdf8; }
+  .ch-dp.yt { border-color: #fca5a5; }
+  .ch-meta { min-width: 0; }
+  .ch-meta strong { font-size: 13px; font-weight: 800; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ch-meta span { font-size: 11px; font-weight: 600; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 7-Box Tracker */
+  .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .filter-pill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 99px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .tracker-item {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fff;
+    transition: border-color 0.15s;
+  }
+  .tracker-item:hover { border-color: #cbd5e1; }
+  .tracker-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .tracker-head strong { font-size: 14px; font-weight: 800; }
+  .tracker-head small { color: var(--muted); font-size: 11px; font-weight: 600; display: block; }
+  .progress-tag { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: var(--primary-soft); color: var(--primary); }
+  .progress-tag.full { background: var(--green-bg); color: var(--green-tx); }
+  .prog-bar { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 9px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #22c55e); border-radius: 99px; transition: width 0.35s ease; }
+  .boxes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .box-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 5px 9px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .box-lbl.checked { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-tx); }
+  .box-lbl input { accent-color: #16a34a; cursor: pointer; }
+
+  /* Developer Credit Footer */
+  .dev-footer {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 10px 0 6px;
+  }
+  .dev-footer span {
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 99px;
+    display: inline-block;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Notification Drawer */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    z-index: 90;
+  }
+  .drawer-backdrop.open { display: block; }
+  .drawer {
+    display: none;
+    position: fixed;
+    top: 64px;
+    right: 12px;
+    width: 410px;
+    max-width: calc(100vw - 24px);
+    max-height: 78vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    padding: 14px;
+    z-index: 100;
+  }
+  .drawer.open { display: block; animation: slideDown 0.22s ease; }
+
+  /* Chat */
+  .chat-log { max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 2px; margin-bottom: 12px; }
+  .msg { padding: 10px 13px; border-radius: 12px; font-size: 13px; font-weight: 600; max-width: 86%; line-height: 1.45; }
+  .msg.bot { background: var(--bg); border: 1px solid var(--border); align-self: flex-start; }
+  .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 120;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow-md);
+    animation: slideDown 0.2s ease;
+  }
+  .modal h3 { font-size: 16px; font-weight: 900; margin-bottom: 12px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; font-weight: 600; outline: none; }
+  .modal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 8px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 800;
+    z-index: 150;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.98);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 4px;
+    z-index: 60;
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .bottom-nav button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .bottom-nav button .ico { font-size: 18px; line-height: 1; }
+  .bottom-nav button.active { color: var(--primary); background: var(--primary-soft); }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">PF</div>
+        <div>
+          <h1>PrepFlow</h1>
+          <p>Yakeen NEET 2.0 • 2027</p>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button class="icon-btn" id="syncBadge" onclick="pullFromCloud(true)" title="Cloud Sync Status — Tap to sync now">
+          <span>☁️</span><span class="btn-txt" id="syncText">Sync</span>
+        </button>
+        <button class="icon-btn" onclick="exportBackup()" title="Save Backup">
+          <span>💾</span><span class="btn-txt">Save</span>
+        </button>
+        <button class="icon-btn" onclick="document.getElementById('importFile').click()" title="Load Backup">
+          <span>📂</span><span class="btn-txt">Load</span>
+        </button>
+        <input type="file" id="importFile" class="hidden-input" accept=".json" onchange="importBackup(event)">
+        <button class="icon-btn" onclick="toggleDrawer()" title="Live Alerts">
+          <span>🔔</span>
+          <span class="badge" id="alertBadge">5</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Animated Notification Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer()"></div>
+  <div class="drawer" id="alertDrawer">
+    <div class="card-head" style="margin-bottom:10px;">
+      <h2>🔔 Live Alerts & Videos</h2>
+      <button class="btn-outline" onclick="markAlertsRead()">Mark read</button>
+    </div>
+    <div id="drawerAlertsList"></div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- HOME TAB -->
+    <section id="tab-home" class="tab-section active">
+      <!-- Big Hero Exam Countdown with Switcher Box -->
+      <div class="hero-countdown" id="heroCountdown">
+        <div class="hero-top">
+          <div class="hero-title-group">
+            <div class="hero-kicker">🎯 Target Exam Countdown</div>
+            <h2 id="heroExamName">NEET UG 2027</h2>
+            <div class="hero-date" id="heroExamDate">2 May 2027</div>
+          </div>
+          <div class="switcher-box">
+            <select id="examSwitcher" onchange="switchExam(this.value)" title="Switch Exam"></select>
+            <button class="btn" onclick="openExamModal()">+ Add</button>
+          </div>
+        </div>
+        <div class="hero-timer">
+          <div class="time-unit"><div class="time-num" id="cdDays">000</div><div class="time-lbl">Days</div></div>
+          <div class="time-unit"><div class="time-num" id="cdHours">00</div><div class="time-lbl">Hours</div></div>
+          <div class="time-unit"><div class="time-num" id="cdMins">00</div><div class="time-lbl">Minutes</div></div>
+          <div class="time-unit seconds"><div class="time-num" id="cdSecs">00</div><div class="time-lbl">Seconds</div></div>
+        </div>
+      </div>
+
+      <!-- Bold Light-Theme Daily Quote Card -->
+      <div class="quote-card">
+        <div>
+          <div class="quote-badge">✨ Daily Motivation</div>
+          <blockquote id="quoteText"></blockquote>
+          <div class="quote-author" id="quoteAuthor"></div>
+        </div>
+        <button class="btn-outline" onclick="nextQuote()" title="Next Quote">↻ Next</button>
+      </div>
+
+      <!-- Aaj Kya Hoga Summary (Auto Calendar Detection + 6 Subject Boxes) -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Aaj Kya Hoga</h2>
+          <span id="todayDate" style="font-size:12px;font-weight:800;color:var(--muted);"></span>
+        </div>
+        <p class="sub" id="todaySub">Today's auto-detected schedule and live lecture breakdown.</p>
+        <div class="stats-row">
+          <div class="stat-pill"><div class="lbl">Slots Done</div><div class="val" id="statSlots">0 / 15</div></div>
+          <div class="stat-pill"><div class="lbl">Today Mode</div><div class="val" id="statMode">Regular Day</div></div>
+        </div>
+        <div id="todaySubjectsGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- PLAN TAB -->
+    <section id="tab-plan" class="tab-section">
+      <div class="card">
+        <div class="card-head">
+          <h2>Zero-Waste Master Routine (6 AM – 12 AM)</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-outline" onclick="carryForward()">Carry Unfinished →</button>
+            <button class="btn-outline" onclick="resetTicks()">Reset Ticks</button>
+          </div>
+        </div>
+        <p class="sub">Checkbox tick karte hi slot grey aur strike-through ho jayega. Kisi bhi slot ko badalne ke liye ✏️ dabao.</p>
+        <div class="legend">
+          <span style="color:var(--red-tx);"><i class="dot" style="background:#ef4444;"></i> Breaks & Rest</span>
+          <span style="color:var(--orange-tx);"><i class="dot" style="background:#f97316;"></i> Live Classes</span>
+          <span style="color:var(--green-tx);"><i class="dot" style="background:#22c55e;"></i> Self-Study / Backlog</span>
+        </div>
+        <div id="routineList"></div>
+
+        <div class="ai-panel">
+          <label for="inlineAiInput">✨ Smart Inline AI Slot Editor (Hinglish / English)</label>
+          <div class="ai-box">
+            <input type="text" id="inlineAiInput" placeholder='e.g., "6:00 PM slot mein Kinematics kar do" or "skip 11:00 AM"' onkeydown="if(event.key==='Enter')runInlineAI()">
+            <button class="btn" onclick="runInlineAI()">Apply</button>
+          </div>
+          <div id="inlineAiMsg" class="ai-reply"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-BOX TRACKER TAB -->
+    <section id="tab-tracker" class="tab-section">
+      <div class="card">
+        <div class="card-head"><h2>7-Box Chapter Tracker</h2></div>
+        <p class="sub">Lectures, DPP, Notes, NCERT, Module, Test, Revision — subject/teacher wise.</p>
+        <div class="filter-row" id="subjectFilters"></div>
+        <div id="trackerList"></div>
+      </div>
+    </section>
+
+    <!-- TESTS & NTA CBT TAB -->
+    <section id="tab-tests" class="tab-section">
+      <div class="card">
+        <div class="card-head"><h2>📄 Upload Test PDF → Instant NTA CBT</h2></div>
+        <p class="sub">Kisi bhi Yakeen test ka <b>PDF / TXT / JSON</b> yahan upload karo — app uske questions read karke seedha <b>NTA CBT Mode</b> mein test bana dega.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label>Test Category</label>
+            <select id="pdfCat">
+              <option value="aits">AITS 2027 (All India Test Series)</option>
+              <option value="pt">Other Tests (Practice / Rank Booster)</option>
+              <option value="st">NCERT Based Test (NBT)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Test Name & Time (Minutes)</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="pdfTestName" placeholder="e.g., AITS-3 / PT-5">
+              <input type="number" id="pdfMins" value="30" min="1" max="200" style="width:82px;" title="Minutes">
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <input type="file" id="pdfUploadInput" class="hidden-input" accept=".pdf,.txt,.json" onchange="handleTestPdfUpload(event)">
+          <button class="btn" style="flex:1;padding:11px;font-size:13px;" onclick="document.getElementById('pdfUploadInput').click()">📤 Select PDF & Launch Instant CBT</button>
+        </div>
+        <div id="pdfUploadStatus" class="ai-reply"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>🏆 AITS 2027</h2></div>
+        <p class="sub">180 Questions • 720 Marks • 180 Mins</p>
+        <div id="aitsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>📝 Other Tests (Practice & Rank Booster)</h2></div>
+        <p class="sub">180 Questions • 720 Marks • 180 Mins</p>
+        <div id="ptList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>⚡ NCERT Based Test (NBT)</h2></div>
+        <p class="sub">40 Questions • 160 Marks • 60 Mins (Chapter-wise NCERT drills)</p>
+        <div class="filter-row" id="nbtSubjectFilters" style="margin-bottom:10px;"></div>
+        <div id="stList"></div>
+      </div>
+    </section>
+
+    <!-- HUB TAB -->
+    <section id="tab-hub" class="tab-section">
+      <div class="card">
+        <div class="card-head"><h2>⚡ Latest Video & Telegram Alerts</h2></div>
+        <p class="sub">Rich 16:9 thumbnail previews — click any alert to open directly.</p>
+        <div id="hubAlertsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Telegram Channels (7)</h2></div>
+        <p class="sub">1-tap links with channel DPs.</p>
+        <div class="grid-2" id="tgList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>YouTube Alert Hub (18)</h2></div>
+        <p class="sub">Distinct profile avatars styled for each saved channel.</p>
+        <div class="grid-2" id="ytList"></div>
+      </div>
+    </section>
+
+    <!-- AI ASSISTANT TAB -->
+    <section id="tab-ai" class="tab-section">
+      <div class="card">
+        <div class="card-head"><h2>🤖 PrepFlow AI Study Assistant</h2></div>
+        <p class="sub">Synced with your priorities: <b>Motion in a Plane</b>, <b>Waves</b>, <b>Isomerism</b>, <b>AITS-3</b>.</p>
+        <div class="chip-row">
+          <button class="filter-pill" onclick="quickAsk('Mera backlog plan batao')">Backlog Plan</button>
+          <button class="filter-pill" onclick="quickAsk('AITS-3 ki prep kaise karu?')">AITS-3 Prep</button>
+          <button class="filter-pill" onclick="quickAsk('6 PM slot mein Kinematics kar do')">Change 6 PM Slot</button>
+        </div>
+        <div class="chat-log" id="chatLog">
+          <div class="msg bot">Hey! Main tumhara PrepFlow AI hoon. Backlogs (<b>Motion in a Plane, Waves, Isomerism, AITS-3</b>) mujhe yaad hain. Koi bhi question ya schedule change batao!</div>
+        </div>
+        <div class="ai-box">
+          <input type="text" id="chatInput" placeholder="Ask about backlog, routine, or tests..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="btn" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRIC / STATS TAB -->
+    <section id="tab-stats" class="tab-section">
+      <div class="card">
+        <div class="card-head">
+          <h2>📊 PrepFlow Progress & Position</h2>
+          <span class="progress-tag" id="statsRankBadge">Beginner</span>
+        </div>
+        <p class="sub">Total tests attempted, classes completed, average score, aur tumhari current position.</p>
+        <div class="stats-row" id="statsSummaryGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>🏆 All Test Attempts History</h2></div>
+        <p class="sub">Har test ke saare attempts aur scores yahan save rahenge.</p>
+        <div id="statsTestHistory"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>📚 Classes & Lectures Summary</h2></div>
+        <p class="sub">Aaj ki completed live classes aur 7-Box Tracker mein tick kiye gaye Lectures.</p>
+        <div id="statsClassSummary"></div>
+      </div>
+    </section>
+
+    <footer class="dev-footer">
+      <span>Developed by <b>Karan Kashyap</b></span>
+    </footer>
+  </main>
+
+  <!-- Edit Slot Modal -->
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <h3>Edit Routine Slot</h3>
+      <input type="hidden" id="editIndex">
+      <div class="field"><label>Time</label><input type="text" id="editTime"></div>
+      <div class="field"><label>Task Description</label><input type="text" id="editTitle"></div>
+      <div class="field">
+        <label>Category (Color)</label>
+        <select id="editType">
+          <option value="study">Self-Study / Backlog (Green)</option>
+          <option value="class">Live Class (Orange)</option>
+          <option value="break">Break / Rest (Red)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-danger" onclick="deleteSlot()">Delete</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-outline" onclick="closeModal('editModal')">Cancel</button>
+          <button class="btn" onclick="saveSlotEdit()">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Exam Modal -->
+  <div class="modal-backdrop" id="examModal">
+    <div class="modal">
+      <h3>Add Custom Exam</h3>
+      <div class="field"><label>Exam Name</label><input type="text" id="newExamName" placeholder="e.g., ICAR UG 2027 / NEST 2027"></div>
+      <div class="field"><label>Exam Date</label><input type="date" id="newExamDate"></div>
+      <div class="field">
+        <label>Accent Color</label>
+        <select id="newExamColor">
+          <option value="#2563eb">Royal Blue</option>
+          <option value="#dc2626">Red</option>
+          <option value="#059669">Emerald Green</option>
+          <option value="#ea580c">Orange</option>
+          <option value="#7c3aed">Purple</option>
+        </select>
+      </div>
+      <div class="modal-actions" style="justify-content:flex-end;">
+        <button class="btn-outline" onclick="closeModal('examModal')">Cancel</button>
+        <button class="btn" onclick="addExam()">Add Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Chapter Modal -->
+  <div class="modal-backdrop" id="chapterModal">
+    <div class="modal">
+      <h3 id="cmTitle">Chapter Progress</h3>
+      <p class="sub" id="cmSub"></p>
+      <div id="cmBoxes" class="boxes" style="margin-bottom:14px;"></div>
+      <div class="modal-actions" style="justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('chapterModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Fullscreen NTA CBT Test Overlay -->
+  <div class="cbt-overlay" id="cbtOverlay">
+    <div class="cbt-topbar">
+      <div>
+        <strong id="cbtTitle" style="font-size:15px;">NTA CBT Mock Test</strong>
+        <div id="cbtSub" style="font-size:11.5px;color:var(--muted);font-weight:700;">+4 Correct • -1 Wrong</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="cbt-timer" id="cbtTimer">15:00</div>
+        <button class="btn-danger" onclick="submitCbtTest()">Submit Test</button>
+      </div>
+    </div>
+    <div class="cbt-layout" id="cbtBody">
+      <div class="cbt-qcard">
+        <div class="cbt-qmeta">
+          <span id="cbtQNum">Question 1 of 10</span>
+          <span id="cbtQMeta">Physics • Medium • PYQ</span>
+        </div>
+        <div class="cbt-qtext" id="cbtQText"></div>
+        <div id="cbtOptions"></div>
+        <div class="cbt-actions">
+          <button class="btn" onclick="cbtSaveNext()">Save & Next</button>
+          <button class="btn-outline" style="color:#7c3aed;border-color:#c4b5fd;" onclick="cbtMarkReview()">Mark for Review</button>
+          <button class="btn-outline" onclick="cbtClear()">Clear Response</button>
+        </div>
+      </div>
+      <aside class="cbt-palette">
+        <strong style="font-size:13px;">Question Palette</strong>
+        <div class="pal-grid" id="cbtPalette"></div>
+        <div class="pal-legend">
+          <span><i style="background:#16a34a;"></i>Answered</span>
+          <span><i style="background:#7c3aed;"></i>Marked Review</span>
+          <span><i style="background:#ef4444;"></i>Not Answered</span>
+          <span><i style="background:var(--border);"></i>Not Visited</span>
+        </div>
+      </aside>
+    </div>
+    <div class="cbt-qcard" id="cbtResult" style="display:none;max-width:640px;margin:0 auto;text-align:center;"></div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="active" onclick="openTab('home', this)"><span class="ico">🏠</span>Home</button>
+    <button onclick="openTab('plan', this)"><span class="ico">📅</span>Plan</button>
+    <button onclick="openTab('tracker', this)"><span class="ico">✅</span>7-Box</button>
+    <button onclick="openTab('tests', this)"><span class="ico">📝</span>Tests</button>
+    <button onclick="openTab('stats', this)"><span class="ico">📊</span>Stats</button>
+    <button onclick="openTab('hub', this)"><span class="ico">📡</span>Hub</button>
+    <button onclick="openTab('ai', this)"><span class="ico">🤖</span>AI</button>
+  </nav>
+
+<script>
+const STORAGE_KEY = "prepflow_yakeen2027_v6";
+const FIREBASE_URL = "https://prepflow-neet-default-rtdb.asia-southeast1.firebasedatabase.app/prepflow_state.json";
+let syncTimer = null;
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  scheduleCloudPush();
+}
+
+function setSyncStatus(label, color) {
+  const txt = document.getElementById("syncText");
+  const btn = document.getElementById("syncBadge");
+  if (txt) txt.textContent = label;
+  if (btn && color) btn.style.borderColor = color;
+}
+
+function scheduleCloudPush() {
+  clearTimeout(syncTimer);
+  setSyncStatus("Saving...", "#f59e0b");
+  syncTimer = setTimeout(pushToCloud, 600);
+}
+
+async function pushToCloud() {
+  try {
+    state.updatedAt = Date.now();
+    const res = await fetch(FIREBASE_URL, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(state)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    setSyncStatus("Synced", "#22c55e");
+  } catch (e) {
+    setSyncStatus("Offline", "#ef4444");
+  }
+}
+
+async function pullFromCloud(manual = false) {
+  try {
+    setSyncStatus("Syncing...", "#3b82f6");
+    const res = await fetch(FIREBASE_URL + "?t=" + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const cloud = await res.json();
+    if (cloud && Array.isArray(cloud.routine) && Array.isArray(cloud.chapters)) {
+      const localTime = state.updatedAt || 0;
+      const cloudTime = cloud.updatedAt || 0;
+      if (manual || cloudTime >= localTime) {
+        state = cloud;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        refreshAllViews();
+        if (manual) showToast("Synced from Cloud!");
+      }
+      setSyncStatus("Synced", "#22c55e");
+    } else {
+      // First time setup: upload initial state to Firebase
+      await pushToCloud();
+      if (manual) showToast("Initial backup saved to Cloud!");
+    }
+  } catch (e) {
+    setSyncStatus("Offline", "#ef4444");
+    if (manual) showToast("Sync failed — check internet");
+  }
+}
+
+function refreshAllViews() {
+  renderExamSwitcher();
+  updateHeroCountdown();
+  renderAlerts();
+  renderHome();
+  renderRoutine();
+  renderSubjectFilters();
+  renderTracker();
+  renderTestsSection();
+  renderStatsSection();
+}
+
+function makeAvatarSVG(initials, bg1, bg2, textColor = "#ffffff") {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+    <defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+    <rect width="96" height="96" rx="48" fill="url(#av)"/>
+    <text x="48" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="34" fill="${textColor}">${initials}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function makeThumbSVG(tag, line1, line2, duration, bg1, bg2, badgeBg) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
+    <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+    <rect width="320" height="180" fill="url(#bg)"/>
+    <circle cx="290" cy="24" r="64" fill="#ffffff" fill-opacity="0.09"/>
+    <rect x="14" y="14" width="94" height="24" rx="6" fill="${badgeBg}"/>
+    <text x="61" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11" fill="#ffffff">${tag}</text>
+    <text x="16" y="88" font-family="Arial,sans-serif" font-weight="900" font-size="21" fill="#ffffff">${line1}</text>
+    <text x="16" y="116" font-family="Arial,sans-serif" font-weight="800" font-size="16" fill="#fde047">${line2}</text>
+    <rect x="252" y="146" width="56" height="22" rx="5" fill="#000000" fill-opacity="0.78"/>
+    <text x="280" y="161" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#ffffff">${duration}</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+const QUOTES = [
+  { text: "One day, the white coat you're sacrificing sleep for today will feel lighter than the pride in your parents' eyes.", author: "NEET 2027 • PMCH / AIIMS Patna" },
+  { text: "Backlog dard deta hai, par har roz 1.5x pe ek lecture khatam karna us dard ki sabse badi dawa hai.", author: "Daily Consistency Rule" },
+  { text: "Don't stop when you're tired. Stop when your NCERT is revised and your DPPs are ticked.", author: "Yakeen NEET 2.0 Mindset" },
+  { text: "720 marks aren't built in a week — they are built in quiet 6:30 AM backlog slots.", author: "Zero-Waste Routine" },
+  { text: "Har galat MCQ ek free mark hai jo tumhe final NEET exam mein galti karne se bachayega.", author: "Mock Test Mantra" }
+];
+
+const DEFAULT_EXAMS = [
+  { id: "neet", name: "NEET UG 2027", date: "2027-05-02", color: "#dc2626" },
+  { id: "jee", name: "JEE Main 2027", date: "2027-01-22", color: "#2563eb" },
+  { id: "cbse", name: "CBSE 12th Boards 2027", date: "2027-02-15", color: "#ea580c" },
+  { id: "cuet", name: "CUET UG 2027", date: "2027-05-15", color: "#0d9488" },
+  { id: "wbjee", name: "WBJEE 2027", date: "2027-04-25", color: "#7c3aed" }
+];
+
+const LIVE_ALERTS = [
+  {
+    source: "Biology at Ease", time: "7 hr ago",
+    title: "NTA Update: My NTA Profile Registration for NEET 2027",
+    url: "https://www.youtube.com/@biologyatease",
+    dp: makeAvatarSVG("BE", "#e11d48", "#be123c", "#fecdd3"),
+    thumb: makeThumbSVG("NTA ALERT", "NEET 2027 UPDATE", "Profile Registration", "4:51", "#0f172a", "#881337", "#ef4444")
+  },
+  {
+    source: "Competition Wallah", time: "1 hr ago",
+    title: "NEET 2027 Physics: Complete Chapter-Wise Blueprint",
+    url: "https://www.youtube.com/@PW-NEETWallah",
+    dp: makeAvatarSVG("CW", "#111827", "#374151", "#d1d5db"),
+    thumb: makeThumbSVG("BLUEPRINT", "Physics 180/180", "Chapter-Wise Plan", "26:32", "#1e1b4b", "#312e81", "#4f46e5")
+  },
+  {
+    source: "Yakeen", time: "1 day ago",
+    title: "NEET 2027 - Complete 100-Day Physics Roadmap",
+    url: "https://www.youtube.com/@prachand-neet",
+    dp: makeAvatarSVG("YK", "#b91c1c", "#7f1d1d", "#fecaca"),
+    thumb: makeThumbSVG("ROADMAP", "100-Day Physics", "Complete Strategy", "23:21", "#450a0a", "#991b1b", "#ef4444")
+  },
+  {
+    source: "Dr. Parth Goyal", time: "1 day ago",
+    title: "NEET 2027: Last 4 Months Complete Strategy!",
+    url: "https://www.youtube.com/@ParthGoyal",
+    dp: makeAvatarSVG("PG", "#059669", "#065f46", "#a7f3d0"),
+    thumb: makeThumbSVG("STRATEGY", "Last 4 Months", "NEET 2027 Plan", "17:10", "#064e3b", "#047857", "#10b981")
+  },
+  {
+    source: "Saleem Sir (PW)", time: "2 hr ago",
+    title: "Physics Notes & Class Updates",
+    url: "https://t.me/saleemsir_PW",
+    dp: makeAvatarSVG("SS", "#0284c7", "#0369a1", "#bae6fd"),
+    thumb: makeThumbSVG("TELEGRAM", "Physics Notes PDF", "Class Updates", "PDF", "#0c4a6e", "#0284c7", "#0ea5e9")
+  },
+  {
+    source: "Vipin Sir (Biology) • TG", time: "3 hr ago",
+    title: "Botany NCERT Highlights & Daily Practice Questions",
+    url: "https://t.me/biologybyvipinsir",
+    dp: makeAvatarSVG("VS", "#059669", "#047857", "#a7f3d0"),
+    thumb: makeThumbSVG("TELEGRAM", "Botany NCERT", "Daily Quiz & PDF", "TG", "#064e3b", "#059669", "#10b981")
+  },
+  {
+    source: "Dr. Akanksha Ma'am • TG", time: "5 hr ago",
+    title: "Zoology Short Notes & Important Diagrams Uploaded",
+    url: "https://t.me/biologybyakankshamam",
+    dp: makeAvatarSVG("AK", "#db2777", "#9d174d", "#fbcfe8"),
+    thumb: makeThumbSVG("TELEGRAM", "Zoology Notes", "Diagrams & PYQs", "TG", "#831843", "#db2777", "#ec4899")
+  },
+  {
+    source: "NTA Official • NEET News", time: "Today",
+    title: "NEET UG 2027: Latest Exam Notices, Syllabus & Bulletins",
+    url: "https://neet.nta.nic.in/",
+    dp: makeAvatarSVG("NT", "#2563eb", "#1d4ed8", "#bfdbfe"),
+    thumb: makeThumbSVG("NEET NEWS", "NTA Official Portal", "2027 Exam Updates", "LIVE", "#1e3a8a", "#2563eb", "#3b82f6")
+  },
+  {
+    source: "Aman Tilak Org • TG", time: "Today",
+    title: "NEET 2027 News, NMC Updates & AIIMS Guidance",
+    url: "https://t.me/amantilakorg",
+    dp: makeAvatarSVG("AT", "#7c3aed", "#5b21b6", "#ddd6fe"),
+    thumb: makeThumbSVG("NEET UPDATE", "NMC & Counselling", "Latest Alerts", "TG", "#4c1d95", "#7c3aed", "#8b5cf6")
+  }
+];
+
+const DEFAULT_ROUTINE = [
+  { time: "06:00 - 06:30 AM", title: "Wake Up, Warm Water & 30-min HIIT + 1,200m Run", type: "break", done: false },
+  { time: "06:30 - 08:30 AM", title: "Morning Backlog Slot: 1 Lec (1.5x + Notes)", type: "study", done: false },
+  { time: "08:30 - 10:45 AM", title: "Live Class 1: Physics (Saleem Sir)", type: "class", done: false },
+  { time: "10:45 - 11:00 AM", title: "Lunch Break (15 min)", type: "break", done: false },
+  { time: "11:00 - 12:45 PM", title: "Live Class 2: Chemistry / Organic Backlog", type: "class", done: false },
+  { time: "12:45 - 01:15 PM", title: "Active Mini-Slot: Class Notes Flash-Revision & NCERT", type: "study", done: false },
+  { time: "01:15 - 03:00 PM", title: "Live Class 3: Biology (Botany / Zoology)", type: "class", done: false },
+  { time: "03:00 - 03:30 PM", title: "Strict Power Nap (30 min)", type: "break", done: false },
+  { time: "03:30 - 05:30 PM", title: "Current Class HW: Waves / Bio NCERT & DPPs", type: "study", done: false },
+  { time: "05:30 - 06:00 PM", title: "Evening Break: 30-min Book Reading & Snack", type: "break", done: false },
+  { time: "06:00 - 09:30 PM", title: "Organic Backlog: Isomerism Lectures (1.5x + Notes)", type: "study", done: false },
+  { time: "09:30 - 10:00 PM", title: "Dinner & Family Time", type: "break", done: false },
+  { time: "10:00 - 11:15 PM", title: "AITS-3 Light Prep: Bio NCERT + 30 PYQs", type: "study", done: false },
+  { time: "11:15 - 11:45 PM", title: "Night Active Revision: Formula Cards & Poll Quiz", type: "study", done: false },
+  { time: "11:45 - 12:00 AM", title: "Wind Down, Desk Setup & Sharp 12:00 AM Sleep", type: "break", done: false }
+];
+
+const DEFAULT_CHAPTERS = [
+  // Physics - Saleem Sir
+  { name: "Units & Measurements", filter: "Physics - Saleem Sir", boxes: [1,1,1,0,0,0,0] },
+  { name: "Motion in a Straight Line", filter: "Physics - Saleem Sir", boxes: [1,1,1,0,0,0,0] },
+  { name: "Motion in a Plane", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Laws of Motion", filter: "Physics - Saleem Sir", boxes: [1,1,0,0,0,0,0] },
+  { name: "Work, Energy & Power", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Centre of Mass & Collisions", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Rotational Motion", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Gravitation", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Mechanical Properties of Solids", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Mechanical Properties of Fluids", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Thermal Properties of Matter", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Thermodynamics (Physics)", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Kinetic Theory of Gases", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Oscillations (SHM)", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Waves", filter: "Physics - Saleem Sir", boxes: [0,0,0,0,0,0,0] },
+
+  // Physical Chem - Sudhanshu Sir
+  { name: "Some Basic Concepts (Mole Concept)", filter: "Physical Chem - Sudhanshu Sir", boxes: [1,1,1,0,0,0,0] },
+  { name: "Atomic Structure", filter: "Physical Chem - Sudhanshu Sir", boxes: [1,1,0,0,0,0,0] },
+  { name: "Thermodynamics", filter: "Physical Chem - Sudhanshu Sir", boxes: [1,1,0,0,0,0,0] },
+  { name: "Chemical Equilibrium", filter: "Physical Chem - Sudhanshu Sir", boxes: [1,0,0,0,0,0,0] },
+  { name: "Ionic Equilibrium", filter: "Physical Chem - Sudhanshu Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Redox Reactions", filter: "Physical Chem - Sudhanshu Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Solutions", filter: "Physical Chem - Sudhanshu Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Electrochemistry", filter: "Physical Chem - Sudhanshu Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Chemical Kinetics", filter: "Physical Chem - Sudhanshu Sir", boxes: [0,0,0,0,0,0,0] },
+
+  // Inorganic Chem - Om Pandey Sir
+  { name: "Periodicity & Classification", filter: "Inorganic Chem - Om Pandey Sir", boxes: [1,1,1,1,0,0,0] },
+  { name: "Chemical Bonding", filter: "Inorganic Chem - Om Pandey Sir", boxes: [1,1,0,0,0,0,0] },
+  { name: "p-Block Elements", filter: "Inorganic Chem - Om Pandey Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "d & f-Block Elements", filter: "Inorganic Chem - Om Pandey Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Coordination Compounds", filter: "Inorganic Chem - Om Pandey Sir", boxes: [0,0,0,0,0,0,0] },
+
+  // Organic Chem - Pankaj Sir
+  { name: "IUPAC Nomenclature", filter: "Organic Chem - Pankaj Sir", boxes: [1,1,1,0,0,0,0] },
+  { name: "Isomerism", filter: "Organic Chem - Pankaj Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "General Organic Chemistry (GOC)", filter: "Organic Chem - Pankaj Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Hydrocarbons", filter: "Organic Chem - Pankaj Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Haloalkanes & Haloarenes", filter: "Organic Chem - Pankaj Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Alcohols, Phenols & Ethers", filter: "Organic Chem - Pankaj Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Aldehydes, Ketones & Acids", filter: "Organic Chem - Pankaj Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Amines & Biomolecules", filter: "Organic Chem - Pankaj Sir", boxes: [0,0,0,0,0,0,0] },
+
+  // Botany - Vipin Sir
+  { name: "The Living World", filter: "Botany - Vipin Sir", boxes: [1,1,1,1,0,0,0] },
+  { name: "Biological Classification", filter: "Botany - Vipin Sir", boxes: [1,1,1,1,0,0,0] },
+  { name: "Plant Kingdom", filter: "Botany - Vipin Sir", boxes: [1,1,0,1,0,0,0] },
+  { name: "Morphology of Flowering Plants", filter: "Botany - Vipin Sir", boxes: [1,0,0,1,0,0,0] },
+  { name: "Anatomy of Flowering Plants", filter: "Botany - Vipin Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Cell: The Unit of Life", filter: "Botany - Vipin Sir", boxes: [1,1,1,1,0,0,0] },
+  { name: "Cell Cycle & Cell Division", filter: "Botany - Vipin Sir", boxes: [1,1,1,1,0,0,0] },
+  { name: "Photosynthesis in Higher Plants", filter: "Botany - Vipin Sir", boxes: [1,1,1,1,0,0,0] },
+  { name: "Respiration in Plants", filter: "Botany - Vipin Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Plant Growth & Development", filter: "Botany - Vipin Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Sexual Reproduction in Flowering Plants", filter: "Botany - Vipin Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Molecular Basis of Inheritance", filter: "Botany - Vipin Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Principles of Inheritance & Variation", filter: "Botany - Vipin Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Microbes in Human Welfare", filter: "Botany - Vipin Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Organisms & Populations", filter: "Botany - Vipin Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Ecosystem", filter: "Botany - Vipin Sir", boxes: [0,0,0,0,0,0,0] },
+  { name: "Biodiversity & Conservation", filter: "Botany - Vipin Sir", boxes: [1,0,0,1,0,0,0] },
+
+  // Zoology - Dr. Akanksha Ma'am
+  { name: "Animal Kingdom", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [1,1,0,1,0,0,0] },
+  { name: "Structural Organisation in Animals", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [1,1,0,1,0,0,0] },
+  { name: "Biomolecules", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [1,1,1,1,0,0,0] },
+  { name: "Breathing & Exchange of Gases", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [1,1,1,1,0,0,0] },
+  { name: "Body Fluids & Circulation", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [1,1,1,1,1,0,0] },
+  { name: "Excretory Products & Elimination", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [0,0,0,0,0,0,0] },
+  { name: "Locomotion & Movement", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [0,0,0,0,0,0,0] },
+  { name: "Neural Control & Coordination", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [0,0,0,0,0,0,0] },
+  { name: "Chemical Coordination & Integration", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [0,0,0,0,0,0,0] },
+  { name: "Human Reproduction", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [1,1,0,1,0,0,0] },
+  { name: "Reproductive Health", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [0,0,0,0,0,0,0] },
+  { name: "Human Health & Disease", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [0,0,0,0,0,0,0] },
+  { name: "Biotechnology: Principles & Processes", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [0,0,0,0,0,0,0] },
+  { name: "Biotechnology & Its Applications", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [0,0,0,0,0,0,0] },
+  { name: "Evolution", filter: "Zoology - Dr. Akanksha Ma'am", boxes: [0,0,0,0,0,0,0] }
+];
+
+const BOX_NAMES = ["Lectures", "DPP", "Notes", "NCERT", "Module", "Test", "Revision"];
+const FILTERS = ["All", "Physics - Saleem Sir", "Physical Chem - Sudhanshu Sir", "Inorganic Chem - Om Pandey Sir", "Organic Chem - Pankaj Sir", "Botany - Vipin Sir", "Zoology - Dr. Akanksha Ma'am"];
+
+const HOLIDAYS = {
+  "2026-12-25": "Christmas",
+  "2027-01-01": "New Year's Day",
+  "2027-01-26": "Republic Day",
+  "2027-08-15": "Independence Day",
+  "2027-10-02": "Gandhi Jayanti"
+};
+
+const SUBJECT_SCHEDULE = [
+  { name: "Physics", teacher: "Saleem Sir", color: "#2563eb", filter: "Physics - Saleem Sir", regularTopic: "Waves — Live Lecture & Concept Building", time: "08:30 – 10:45 AM" },
+  { name: "Organic Chemistry", teacher: "Pankaj Sir", color: "#db2777", filter: "Organic Chem - Pankaj Sir", regularTopic: "Isomerism — Stereoisomerism & Questions", time: "11:00 – 12:45 PM" },
+  { name: "Inorganic Chemistry", teacher: "Om Pandey Sir", color: "#0891b2", filter: "Inorganic Chem - Om Pandey Sir", regularTopic: "Chemical Bonding — Revision & NCERT", time: "Self-Study / Alternate Day" },
+  { name: "Physical Chemistry", teacher: "Sudhanshu Sir", color: "#ea580c", filter: "Physical Chem - Sudhanshu Sir", regularTopic: "Chemical Equilibrium — Numericals & DPP", time: "Self-Study / Alternate Day" },
+  { name: "Zoology", teacher: "Dr. Akanksha Ma'am", color: "#7c3aed", filter: "Zoology - Dr. Akanksha Ma'am", regularTopic: "Human Reproduction — Diagrams & PYQs", time: "01:15 – 03:00 PM" },
+  { name: "Botany", teacher: "Vipin Kr Sharma", color: "#059669", filter: "Botany - Vipin Sir", regularTopic: "Biodiversity & Conservation — NCERT Line by Line", time: "01:15 – 03:00 PM (Alt)" }
+];
+
+const TG_CHANNELS = [
+  { name: "Saleem Sir (PW)", url: "https://t.me/saleemsir_PW", init: "SS", bg1: "#0284c7", bg2: "#0369a1", sub: "Physics Notes & Updates" },
+  { name: "Vipin Sir (Biology)", url: "https://t.me/biologybyvipinsir", init: "VS", bg1: "#059669", bg2: "#047857", sub: "Botany & NCERT" },
+  { name: "Dr. Akanksha Ma'am", url: "https://t.me/biologybyakankshamam", init: "AK", bg1: "#db2777", bg2: "#9d174d", sub: "Zoology Updates" },
+  { name: "Aman Tilak Org", url: "https://t.me/amantilakorg", init: "AT", bg1: "#7c3aed", bg2: "#5b21b6", sub: "NEET Guidance & News" },
+  { name: "The Apron Boy", url: "https://t.me/TheApronBoy", init: "AB", bg1: "#ea580c", bg2: "#c2410c", sub: "Strategy & PDFs" },
+  { name: "Biology at Ease", url: "https://t.me/renuka_biologyatease", init: "BE", bg1: "#e11d48", bg2: "#9f1239", sub: "Renuka Ma'am Updates" },
+  { name: "Seep Pahuja Ma'am", url: "https://t.me/seepmaam", init: "SP", bg1: "#2563eb", bg2: "#1d4ed8", sub: "Biology Practice" }
+];
+
+const YT_CHANNELS = [
+  { name: "Biology at Ease", handle: "@biologyatease", init: "BE", bg1: "#e11d48", bg2: "#9f1239" },
+  { name: "KV eDUCATION", handle: "@KVeDUCATION", init: "KV", bg1: "#f59e0b", bg2: "#d97706" },
+  { name: "Brajesh Maheshwari (BM Sir)", handle: "@BMSirKota", init: "BM", bg1: "#1d4ed8", bg2: "#1e3a8a" },
+  { name: "Dr. Parth Goyal", handle: "@ParthGoyal", init: "PG", bg1: "#059669", bg2: "#065f46" },
+  { name: "Arjuna NEET", handle: "@class11th-neet", init: "AN", bg1: "#65a30d", bg2: "#3f6212" },
+  { name: "NCERT Wallah", handle: "@NCERTWallahClass12PW", init: "NW", bg1: "#1e293b", bg2: "#0f172a" },
+  { name: "PW UPDATE WALLAH", handle: "@PwUpdateWallah", init: "PW", bg1: "#ea580c", bg2: "#9a3412" },
+  { name: "Shwetabh Gangwar", handle: "@ShwetabhGangwar1", init: "SG", bg1: "#334155", bg2: "#0f172a" },
+  { name: "Sourabh Raina NEET", handle: "@sourabhRainaNEET", init: "SR", bg1: "#0284c7", bg2: "#0c4a6e" },
+  { name: "EduPoint", handle: "@edupoint.physics", init: "EP", bg1: "#dc2626", bg2: "#991b1b" },
+  { name: "Competition Wallah", handle: "@PW-NEETWallah", init: "CW", bg1: "#111827", bg2: "#374151" },
+  { name: "Yakeen", handle: "@prachand-neet", init: "YK", bg1: "#b91c1c", bg2: "#7f1d1d" },
+  { name: "Biology Aid", handle: "@biologyaid", init: "BA", bg1: "#0d9488", bg2: "#115e59" },
+  { name: "Dr. Aditya Sanjay Gupta", handle: "@DrAditya2935", init: "AG", bg1: "#4f46e5", bg2: "#312e81" },
+  { name: "Gangsta Perspectives", handle: "@gangstaperspectives", init: "GP", bg1: "#f97316", bg2: "#c2410c" },
+  { name: "Tathagat Awatar", handle: "@tathagat_awatar", init: "TA", bg1: "#0891b2", bg2: "#155e75" },
+  { name: "Seep Pahuja", handle: "@SeepPahuja", init: "SP", bg1: "#db2777", bg2: "#831843" },
+  { name: "The Apron Boy", handle: "@TheApronBoy", init: "AB", bg1: "#ca8a04", bg2: "#854d0e" }
+];
+
+let state = loadState();
+let currentFilter = "All";
+let selectedNbtSubject = "All";
+let quoteIdx = new Date().getDate() % QUOTES.length;
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (s && Array.isArray(s.routine) && Array.isArray(s.chapters) && Array.isArray(s.exams)) return s;
+  } catch (e) {}
+  return {
+    holiday: true,
+    alertsRead: false,
+    selectedExamId: "neet",
+    exams: JSON.parse(JSON.stringify(DEFAULT_EXAMS)),
+    routine: JSON.parse(JSON.stringify(DEFAULT_ROUTINE)),
+    chapters: JSON.parse(JSON.stringify(DEFAULT_CHAPTERS))
+  };
+}
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2000);
+}
+function openTab(id, btn) {
+  document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+/* Hero Countdown */
+function renderExamSwitcher() {
+  const sel = document.getElementById("examSwitcher");
+  sel.innerHTML = state.exams.map(e => `<option value="${e.id}" ${e.id === state.selectedExamId ? "selected" : ""}>${escapeHtml(e.name)}</option>`).join("");
+}
+function switchExam(id) { state.selectedExamId = id; saveState(); updateHeroCountdown(); }
+function updateHeroCountdown() {
+  const ex = state.exams.find(e => e.id === state.selectedExamId) || state.exams[0];
+  if (!ex) return;
+  document.getElementById("heroCountdown").style.setProperty("--hero-accent", ex.color || "#2563eb");
+  document.getElementById("heroExamName").textContent = ex.name;
+  const target = new Date(ex.date + "T09:00:00");
+  document.getElementById("heroExamDate").textContent = target.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+
+  const diff = target - new Date();
+  if (diff <= 0) {
+    ["cdDays","cdHours","cdMins","cdSecs"].forEach(id => document.getElementById(id).textContent = "00");
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff / 3600000) % 24);
+  const m = Math.floor((diff / 60000) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+  document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+  document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+  document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+  document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+}
+function openExamModal() {
+  document.getElementById("newExamName").value = "";
+  document.getElementById("newExamDate").value = "";
+  document.getElementById("examModal").classList.add("open");
+}
+function addExam() {
+  const name = document.getElementById("newExamName").value.trim();
+  const date = document.getElementById("newExamDate").value;
+  const color = document.getElementById("newExamColor").value;
+  if (!name || !date) { showToast("Enter exam name & date"); return; }
+  const id = "ex_" + Date.now();
+  state.exams.push({ id, name, date, color });
+  state.selectedExamId = id;
+  saveState(); renderExamSwitcher(); updateHeroCountdown(); closeModal("examModal");
+  showToast("Exam added & selected!");
+}
+
+/* Quote */
+function renderQuote() {
+  const q = QUOTES[quoteIdx % QUOTES.length];
+  document.getElementById("quoteText").textContent = `"${q.text}"`;
+  document.getElementById("quoteAuthor").textContent = `— ${q.author}`;
+}
+function nextQuote() {
+  quoteIdx = (quoteIdx + 1) % QUOTES.length;
+  renderQuote();
+}
+
+/* Alerts & Notification Drawer */
+function toggleDrawer() {
+  document.getElementById("alertDrawer").classList.toggle("open");
+  document.getElementById("drawerBackdrop").classList.toggle("open");
+}
+function markAlertsRead() {
+  state.alertsRead = true;
+  saveState();
+  renderAlerts();
+  showToast("All alerts marked read");
+}
+function renderAlerts() {
+  const badge = document.getElementById("alertBadge");
+  if (state.alertsRead) {
+    badge.style.display = "none";
+  } else {
+    badge.style.display = "flex";
+    badge.textContent = LIVE_ALERTS.length;
+  }
+  const html = LIVE_ALERTS.map(a => `
+    <a class="rich-alert" href="${a.url}" target="_blank" rel="noopener">
+      <div class="alert-thumb-wrap">
+        <img src="${a.thumb}" alt="${escapeHtml(a.title)}">
+      </div>
+      <div class="alert-body">
+        <div class="alert-meta-top">
+          <img class="mini-dp" src="${a.dp}" alt="${escapeHtml(a.source)}">
+          <span class="alert-source">${escapeHtml(a.source)} • ${escapeHtml(a.time)}</span>
+        </div>
+        <div class="alert-title">${escapeHtml(a.title)}</div>
+      </div>
+    </a>
+  `).join("");
+  document.getElementById("drawerAlertsList").innerHTML = html;
+  document.getElementById("hubAlertsList").innerHTML = html;
+}
+
+/* Home (Auto Calendar Detection + 6 Subject Boxes) */
+function getTodayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getTodayModeInfo() {
+  const d = new Date();
+  const key = getTodayKey();
+  const holidayName = HOLIDAYS[key];
+  if (d.getDay() === 0) {
+    return {
+      mode: "Test + Revision + Backlog Day",
+      isOff: true,
+      note: "Sunday Schedule — No Live Classes Today. Focus on Test, Revision & Backlogs."
+    };
+  }
+  if (holidayName) {
+    return {
+      mode: "Revision + Backlog Day",
+      isOff: true,
+      note: `Holiday (${holidayName}) — No Live Classes Today. Focus on Revision & Backlog.`
+    };
+  }
+  return {
+    mode: "Regular Day",
+    isOff: false,
+    note: "Tap any subject box below to jump directly to its 7-Box Chapter Tracker."
+  };
+}
+
+function jumpToSubjectTracker(filterName) {
+  currentFilter = filterName;
+  renderSubjectFilters();
+  renderTracker();
+  const trackerBtn = document.querySelectorAll(".bottom-nav button")[2];
+  openTab("tracker", trackerBtn);
+}
+
+function renderHome() {
+  const info = getTodayModeInfo();
+  document.getElementById("statMode").textContent = info.mode;
+  document.getElementById("todaySub").textContent = info.note;
+
+  document.getElementById("todaySubjectsGrid").innerHTML = SUBJECT_SCHEDULE.map(sub => {
+    const topicText = info.isOff
+      ? `No Live Class — ${info.mode === "Test + Revision + Backlog Day" ? "Sunday Self-Study" : "Holiday Self-Study"}`
+      : sub.regularTopic;
+    const metaText = info.isOff
+      ? "Tap to open 7-Box Tracker for Backlog/Revision →"
+      : `${sub.time} • Tap for 7-Box Tracker →`;
+    return `<div class="subject-box" style="--sub-color:${sub.color};" onclick="jumpToSubjectTracker('${sub.filter.replace(/'/g, "\\'")}')">
+      <div class="sb-head">
+        <span class="sb-name">${escapeHtml(sub.name)}</span>
+        <span class="sb-teacher">${escapeHtml(sub.teacher)}</span>
+      </div>
+      <div class="sb-topic">${escapeHtml(topicText)}</div>
+      <div class="sb-meta">${escapeHtml(metaText)}</div>
+    </div>`;
+  }).join("");
+
+  updateStats();
+}
+function openChapterModal(ci) {
+  const ch = state.chapters[ci];
+  document.getElementById("cmTitle").textContent = ch.name;
+  document.getElementById("cmSub").textContent = ch.filter;
+  window.renderModalBoxes = () => {
+    document.getElementById("cmBoxes").innerHTML = BOX_NAMES.map((bn, bi) => `
+      <label class="box-lbl ${ch.boxes[bi] ? "checked" : ""}">
+        <input type="checkbox" ${ch.boxes[bi] ? "checked" : ""} onchange="toggleChapterBox(${ci},${bi}); renderModalBoxes();"> ${bn}
+      </label>
+    `).join("");
+  };
+  renderModalBoxes();
+  document.getElementById("chapterModal").classList.add("open");
+}
+function updateStats() {
+  document.getElementById("statSlots").textContent = `${state.routine.filter(s => s.done).length} / ${state.routine.length}`;
+}
+
+/* Routine */
+function renderRoutine() {
+  document.getElementById("routineList").innerHTML = state.routine.map((s, i) => `
+    <div class="slot ${s.type} ${s.done ? "done" : ""}">
+      <input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleSlot(${i})">
+      <div class="slot-info">
+        <div class="slot-time">${escapeHtml(s.time)}</div>
+        <div class="slot-title">${escapeHtml(s.title)}</div>
+      </div>
+      <button class="edit-btn" onclick="openEditModal(${i})">✏️</button>
+    </div>
+  `).join("");
+  updateStats();
+}
+function toggleSlot(i) { state.routine[i].done = !state.routine[i].done; saveState(); renderRoutine(); }
+function resetTicks() { state.routine.forEach(s => s.done = false); saveState(); renderRoutine(); showToast("Ticks reset"); }
+function carryForward() {
+  const pending = state.routine.filter(s => s.type === "study" && !s.done);
+  if (!pending.length) { showToast("All study slots complete!"); return; }
+  pending.forEach(p => { if (!p.title.startsWith("[Carry] ")) p.title = "[Carry] " + p.title; });
+  saveState(); renderRoutine(); showToast(`${pending.length} unfinished marked [Carry]`);
+}
+function openEditModal(i) {
+  const s = state.routine[i];
+  document.getElementById("editIndex").value = i;
+  document.getElementById("editTime").value = s.time;
+  document.getElementById("editTitle").value = s.title;
+  document.getElementById("editType").value = s.type;
+  document.getElementById("editModal").classList.add("open");
+}
+function saveSlotEdit() {
+  const i = parseInt(document.getElementById("editIndex").value, 10);
+  if (isNaN(i) || !state.routine[i]) return;
+  state.routine[i].time = document.getElementById("editTime").value.trim() || state.routine[i].time;
+  state.routine[i].title = document.getElementById("editTitle").value.trim() || state.routine[i].title;
+  state.routine[i].type = document.getElementById("editType").value;
+  saveState(); renderRoutine(); closeModal("editModal"); showToast("Slot updated!");
+}
+function deleteSlot() {
+  const i = parseInt(document.getElementById("editIndex").value, 10);
+  if (isNaN(i)) return;
+  state.routine.splice(i, 1); saveState(); renderRoutine(); closeModal("editModal"); showToast("Slot deleted");
+}
+
+function runInlineAI() {
+  const inp = document.getElementById("inlineAiInput");
+  const msg = document.getElementById("inlineAiMsg");
+  const cmd = inp.value.trim();
+  if (!cmd) return;
+  const low = cmd.toLowerCase();
+  const timeMatch = low.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+  let idx = -1;
+  if (timeMatch) {
+    const pad = timeMatch[1].length === 1 ? "0" + timeMatch[1] : timeMatch[1];
+    const key = timeMatch[2] ? `${pad}:${timeMatch[2]}` : pad;
+    idx = state.routine.findIndex(r => r.time.toLowerCase().includes(key));
+  }
+  if (low.includes("skip") || low.includes("remove") || low.includes("delete") || low.includes("hata")) {
+    if (idx >= 0) {
+      const rem = state.routine.splice(idx, 1)[0];
+      saveState(); renderRoutine();
+      msg.textContent = `✅ Removed: ${rem.time}`;
+      inp.value = ""; return;
+    }
+  }
+  if (idx >= 0) {
+    const parts = cmd.split(/mein|karke|to|with/i);
+    const nt = (parts.length > 1 ? parts[parts.length - 1] : cmd).replace(/kar do|kardo|change|replace|update/gi, "").trim() || cmd;
+    state.routine[idx].title = nt;
+    saveState(); renderRoutine();
+    msg.textContent = `✅ Updated ${state.routine[idx].time} → "${nt}"`;
+    inp.value = ""; return;
+  }
+  state.routine.push({ time: "Extra Slot", title: cmd, type: "study", done: false });
+  saveState(); renderRoutine();
+  msg.textContent = `➕ Added new slot: "${cmd}"`;
+  inp.value = "";
+}
+
+/* 7-Box Tracker */
+function renderSubjectFilters() {
+  document.getElementById("subjectFilters").innerHTML = FILTERS.map(f => `<button class="filter-pill ${currentFilter === f ? "active" : ""}" onclick="setFilter('${f.replace(/'/g, "\\'")}')">${f}</button>`).join("");
+}
+function setFilter(f) { currentFilter = f; renderSubjectFilters(); renderTracker(); }
+function renderTracker() {
+  const list = state.chapters.map((ch, idx) => ({ ch, idx })).filter(item => currentFilter === "All" || item.ch.filter === currentFilter);
+  document.getElementById("trackerList").innerHTML = list.map(({ ch, idx }) => {
+    const done = ch.boxes.reduce((a, b) => a + b, 0);
+    const pct = Math.round((done / 7) * 100);
+    return `<div class="tracker-item">
+      <div class="tracker-head"><div><strong>${escapeHtml(ch.name)}</strong><small>${escapeHtml(ch.filter)}</small></div><span class="progress-tag ${done === 7 ? "full" : ""}">${done}/7</span></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="boxes">${BOX_NAMES.map((bn, bi) => `<label class="box-lbl ${ch.boxes[bi] ? "checked" : ""}"><input type="checkbox" ${ch.boxes[bi] ? "checked" : ""} onchange="toggleChapterBox(${idx},${bi})"> ${bn}</label>`).join("")}</div>
+    </div>`;
+  }).join("");
+  updateStats();
+}
+function toggleChapterBox(ci, bi) {
+  state.chapters[ci].boxes[bi] = state.chapters[ci].boxes[bi] ? 0 : 1;
+  saveState(); renderTracker(); renderHome();
+}
+
+/* Hub */
+function renderHub() {
+  document.getElementById("tgList").innerHTML = TG_CHANNELS.map(c => {
+    const handle = c.url.split("/").pop();
+    const fallback = makeAvatarSVG(c.init, c.bg1, c.bg2, "#ffffff");
+    const realDp = `https://unavatar.io/telegram/${encodeURIComponent(handle)}`;
+    return `
+    <a class="ch-card" href="${c.url}" target="_blank" rel="noopener">
+      <img class="ch-dp tg" src="${realDp}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(c.name)}">
+      <div class="ch-meta"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(c.sub)}</span></div>
+    </a>`;
+  }).join("");
+  document.getElementById("ytList").innerHTML = YT_CHANNELS.map(c => {
+    const fallback = makeAvatarSVG(c.init, c.bg1, c.bg2, "#fef08a");
+    const realDp = `https://unavatar.io/youtube/${encodeURIComponent(c.handle)}`;
+    return `
+    <a class="ch-card" href="https://www.youtube.com/${c.handle}" target="_blank" rel="noopener">
+      <img class="ch-dp yt" src="${realDp}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(c.name)}">
+      <div class="ch-meta"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(c.handle)}</span></div>
+    </a>`;
+  }).join("");
+}
+
+/* AI Assistant */
+function quickAsk(t) { document.getElementById("chatInput").value = t; sendChat(); }
+function sendChat() {
+  const inp = document.getElementById("chatInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  const log = document.getElementById("chatLog");
+  log.innerHTML += `<div class="msg user">${escapeHtml(text)}</div>`;
+  const low = text.toLowerCase();
+  let reply = "Note kar liya! Kisi slot ko edit karna ho toh Plan tab mein ✏️ button ya Inline AI box use karo.";
+  if (low.includes("6 pm") || low.includes("kinematics")) {
+    const idx = state.routine.findIndex(r => r.time.includes("06:00 - 09:30"));
+    if (idx >= 0) { state.routine[idx].title = "Physics Backlog: Kinematics (1.5x + Notes)"; saveState(); renderRoutine(); }
+    reply = "✅ Done! 06:00–09:30 PM slot update karke <b>Physics Backlog: Kinematics</b> kar diya hai.";
+  } else if (low.includes("backlog")) {
+    reply = "Priority Backlogs: <b>Motion in a Plane</b>, <b>Waves</b>, aur <b>Isomerism</b>. Subah 6:30–8:30 AM mein 1 lecture (1.5x + notes) best rahega.";
+  } else if (low.includes("aits")) {
+    reply = "<b>AITS-3 Prep:</b> Raat 10:00–11:15 PM mein Bio NCERT + 30 PYQs solve karo, fir 11:15–11:45 PM Formula Cards revise karo.";
+  }
+  log.innerHTML += `<div class="msg bot">${reply}</div>`;
+  log.scrollTop = log.scrollHeight;
+  inp.value = "";
+}
+
+/* Backup */
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "prepflow_yakeen2027_backup.json"; a.click();
+  showToast("Backup downloaded!");
+}
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const p = JSON.parse(r.result);
+      if (p && Array.isArray(p.routine) && Array.isArray(p.chapters)) { state = p; saveState(); init(); showToast("Backup restored!"); }
+    } catch { showToast("Invalid backup file"); }
+  };
+  r.readAsText(file); e.target.value = "";
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
+}
+
+function init() {
+  document.getElementById("todayDate").textContent = new Date().toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  applyTheme();
+  renderExamSwitcher();
+  updateHeroCountdown();
+  setInterval(updateHeroCountdown, 1000);
+  renderQuote();
+  renderAlerts();
+  renderHome();
+  renderRoutine();
+  renderSubjectFilters();
+  renderTracker();
+  renderTestsSection();
+  renderStatsSection();
+  renderHub();
+  pullFromCloud(false);
+}
+
+/* Light / Dark Theme */
+function applyTheme() {
+  const isDark = !!state.darkMode;
+  document.body.classList.toggle("dark-mode", isDark);
+  const ico = document.getElementById("themeIcon");
+  if (ico) ico.textContent = isDark ? "☀️" : "🌙";
+}
+function toggleTheme() {
+  state.darkMode = !state.darkMode;
+  applyTheme();
+  saveState();
+  showToast(state.darkMode ? "Dark Mode enabled" : "Light Mode enabled");
+}
+
+/* Yakeen 2.0 Test Series Data & Custom NTA CBT Engine */
+const QUESTION_BANK = [
+  { sub: "Physics", ch: "Motion in a Plane", diff: "Easy", type: "PYQ", q: "At the highest point of a projectile's trajectory, the velocity and acceleration are:", opts: ["Parallel", "Anti-parallel", "Perpendicular", "Zero"], ans: 2 },
+  { sub: "Physics", ch: "Waves", diff: "Medium", type: "PYQ", q: "Speed of sound in a gas increases when:", opts: ["Pressure increases at constant T", "Temperature increases", "Humidity decreases", "Density increases"], ans: 1 },
+  { sub: "Physics", ch: "Units & Measurements", diff: "Easy", type: "Predicted", q: "The dimensional formula of Planck's constant is:", opts: ["[ML²T⁻¹]", "[ML²T⁻²]", "[MLT⁻¹]", "[MLT⁻²]"], ans: 0 },
+  { sub: "Physics", ch: "Laws of Motion", diff: "Hard", type: "Predicted", q: "If a lift accelerates upwards with acceleration a, the apparent weight of mass m is:", opts: ["m(g - a)", "m(g + a)", "mg", "ma"], ans: 1 },
+  { sub: "Chemistry", ch: "Isomerism", diff: "Medium", type: "PYQ", q: "Which compound shows geometrical (cis-trans) isomerism?", opts: ["Propene", "2-Butene", "1-Butene", "Ethene"], ans: 1 },
+  { sub: "Chemistry", ch: "Chemical Bonding", diff: "Easy", type: "PYQ", q: "The hybridization of central atom in BF₃ is:", opts: ["sp", "sp²", "sp³", "dsp²"], ans: 1 },
+  { sub: "Chemistry", ch: "Thermodynamics", diff: "Hard", type: "Predicted", q: "For a spontaneous process at constant T and P, which is always true?", opts: ["ΔG > 0", "ΔG < 0", "ΔG = 0", "ΔH > 0"], ans: 1 },
+  { sub: "Chemistry", ch: "Chemical Equilibrium", diff: "Medium", type: "PYQ", q: "For the reaction N₂ + 3H₂ ⇌ 2NH₃, Kp and Kc are related by:", opts: ["Kp = Kc(RT)²", "Kp = Kc(RT)⁻²", "Kp = Kc", "Kp = Kc(RT)⁻¹"], ans: 1 },
+  { sub: "Biology", ch: "Human Reproduction", diff: "Easy", type: "PYQ", q: "Fertilization in humans normally takes place in the:", opts: ["Uterus", "Ampullary region of fallopian tube", "Cervix", "Vagina"], ans: 1 },
+  { sub: "Biology", ch: "Biodiversity & Conservation", diff: "Medium", type: "PYQ", q: "Which of the following is an example of ex-situ conservation?", opts: ["National Park", "Biosphere Reserve", "Seed Bank", "Wildlife Sanctuary"], ans: 2 },
+  { sub: "Biology", ch: "Cell Cycle & Cell Division", diff: "Easy", type: "Predicted", q: "Crossing over takes place during which substage of Prophase I?", opts: ["Leptotene", "Zygotene", "Pachytene", "Diplotene"], ans: 2 },
+  { sub: "Biology", ch: "Body Fluids & Circulation", diff: "Hard", type: "Predicted", q: "The 'lub' heart sound is produced due to the closure of:", opts: ["Semilunar valves", "Tricuspid and bicuspid valves", "SA node firing", "Atrial systole"], ans: 1 }
+];
+
+let cbt = { qs: [], idx: 0, ans: {}, status: {}, secs: 900, timer: null };
+
+function populateTestChapters() {
+  const subEl = document.getElementById("ctSubject");
+  const chSel = document.getElementById("ctChapter");
+  if (!subEl || !chSel) return;
+  const sub = subEl.value;
+  const list = state.chapters
+    .filter(c => sub === "All" || (sub === "Physics" && c.filter.startsWith("Physics")) || (sub === "Chemistry" && c.filter.includes("Chem")) || (sub === "Biology" && (c.filter.startsWith("Botany") || c.filter.startsWith("Zoology"))))
+    .map(c => c.name);
+  chSel.innerHTML = `<option value="All">All Chapters</option>` + list.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+}
+
+function updateCbtTimer() {
+  const el = document.getElementById("cbtTimer");
+  if (!el) return;
+  const m = Math.max(0, Math.floor(cbt.secs / 60));
+  const s = Math.max(0, cbt.secs % 60);
+  el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  el.classList.toggle("low", cbt.secs <= 60);
+}
+
+function startCustomTest() {
+  const sub = document.getElementById("ctSubject")?.value || "All";
+  const ch = document.getElementById("ctChapter")?.value || "All";
+  const topic = document.getElementById("ctTopic")?.value.trim() || "";
+  const type = document.getElementById("ctType")?.value || "Mixed";
+  const diff = document.getElementById("ctDiff")?.value || "Medium";
+  const count = Math.max(3, Math.min(45, parseInt(document.getElementById("ctCount")?.value, 10) || 10));
+  const mins = Math.max(1, Math.min(200, parseInt(document.getElementById("ctMins")?.value, 10) || 15));
+
+  let pool = QUESTION_BANK.filter(q => sub === "All" || q.sub === sub);
+  if (ch !== "All") {
+    const chPool = pool.filter(q => q.ch === ch);
+    if (chPool.length) pool = chPool;
+  }
+  const qs = [];
+  for (let i = 0; i < count; i++) {
+    const base = pool[i % pool.length];
+    qs.push({
+      ...base,
+      ch: ch !== "All" ? ch : base.ch,
+      diff,
+      type: type === "Mixed" ? base.type : type,
+      q: topic ? `[${topic}] ${base.q}` : base.q
+    });
+  }
+  cbt = { qs, idx: 0, ans: {}, status: { 0: "notans" }, secs: mins * 60, timer: null };
+  document.getElementById("cbtTitle").textContent = `Custom CBT — ${sub} (${diff})`;
+  document.getElementById("cbtSub").textContent = `${type} • +4 Correct / -1 Wrong`;
+  document.getElementById("cbtBody").style.display = "grid";
+  document.getElementById("cbtResult").style.display = "none";
+  document.getElementById("cbtOverlay").classList.add("open");
+  renderCbtQuestion();
+  clearInterval(cbt.timer);
+  updateCbtTimer();
+  cbt.timer = setInterval(() => {
+    cbt.secs--;
+    updateCbtTimer();
+    if (cbt.secs <= 0) submitCbtTest();
+  }, 1000);
+}
+
+function launchPresetTest(name, sub, mins) {
+  const realQs = NBT_PAPERS[name];
+  if (realQs && realQs.length) {
+    cbt = { qs: realQs, idx: 0, ans: {}, status: { 0: "notans" }, secs: (mins || 60) * 60, timer: null };
+    document.getElementById("cbtTitle").textContent = name;
+    document.getElementById("cbtSub").textContent = `${sub} • Official NBT Questions (${realQs.length} Qs) • +4 / -1`;
+    document.getElementById("cbtBody").style.display = "grid";
+    document.getElementById("cbtResult").style.display = "none";
+    document.getElementById("cbtOverlay").classList.add("open");
+    renderCbtQuestion();
+    clearInterval(cbt.timer);
+    updateCbtTimer();
+    cbt.timer = setInterval(() => {
+      cbt.secs--;
+      updateCbtTimer();
+      if (cbt.secs <= 0) submitCbtTest();
+    }, 1000);
+    return;
+  }
+  const targetSub = ["Physics", "Chemistry", "Biology"].includes(sub) ? sub : "All";
+  const subEl = document.getElementById("ctSubject");
+  const minsEl = document.getElementById("ctMins");
+  if (subEl) subEl.value = targetSub;
+  populateTestChapters();
+  if (minsEl) minsEl.value = mins || 30;
+  startCustomTest();
+  document.getElementById("cbtTitle").textContent = name;
+}
+
+const NBT_PAPERS = {
+  "NBT : Morphology of Flowering Plants": [
+    { sub: "Botany", ch: "Morphology of Flowering Plants", diff: "NEET", type: "NBT-06", q: "In cymose inflorescence, the main axis:", opts: ["terminates in a flower.", "has unlimited growth.", "shows flowers borne in acropetal succession.", "is a modified root."], ans: 0 },
+    { sub: "Botany", ch: "Morphology of Flowering Plants", diff: "NEET", type: "NBT-06", q: "The type of placentation in which ovary is one-chambered but becomes two-chambered due to a false septum is called:", opts: ["axile placentation.", "parietal placentation.", "marginal placentation.", "basal placentation."], ans: 1 },
+    { sub: "Botany", ch: "Morphology of Flowering Plants", diff: "NEET", type: "NBT-06", q: "The stem develops from:", opts: ["Root", "Leaf", "Radicle", "Plumule"], ans: 3 },
+    { sub: "Botany", ch: "Morphology of Flowering Plants", diff: "NEET", type: "NBT-06", q: "Epidermal cells which increase the surface area for absorption of water and minerals by the roots are found in its:", opts: ["root cap.", "region of elongation.", "region of maturation.", "region of meristematic activity."], ans: 2 },
+    { sub: "Botany", ch: "Morphology of Flowering Plants", diff: "NEET", type: "NBT-06", q: "In wheat plant, which root system is present?", opts: ["Adventitious", "Tap", "Fibrous", "Prop"], ans: 2 },
+    { sub: "Botany", ch: "Morphology of Flowering Plants", diff: "NEET", type: "NBT-06", q: "In gamosepalous condition:", opts: ["sepals are united", "sepals are free", "petals are free", "petals are united"], ans: 0 },
+    { sub: "Botany", ch: "Morphology of Flowering Plants", diff: "NEET", type: "NBT-06", q: "Ray florets of sunflower have:", opts: ["superior ovary", "half inferior ovary", "inferior ovary", "All of these"], ans: 2 },
+    { sub: "Botany", ch: "Morphology of Flowering Plants", diff: "NEET", type: "NBT-06", q: "Which is the reproductive unit in the angiosperms?", opts: ["Roots", "Fruit", "Flower", "Stem"], ans: 2 },
+    { sub: "Botany", ch: "Morphology of Flowering Plants", diff: "NEET", type: "NBT-06", q: "Monoadelphous stamen is found in:", opts: ["pea only.", "china rose only.", "Citrus only.", "both pea and Citrus."], ans: 1 },
+    { sub: "Botany", ch: "Morphology of Flowering Plants", diff: "NEET", type: "NBT-06", q: "In a monocot seed, the outer covering of endosperm separates the embryo by a proteinous layer called:", opts: ["testa.", "hilum.", "tegmen.", "aleurone layer."], ans: 3 }
+  ],
+  "NBT : Rotational Motion": [
+    { sub: "Physics", ch: "Rotational Motion", diff: "NEET", type: "NBT-09", q: "The moment of inertia (I) and angular momentum (L) are related by:", opts: ["I = Lω", "L = Iω", "L = I²ω", "ω = LI"], ans: 1 },
+    { sub: "Physics", ch: "Rotational Motion", diff: "NEET", type: "NBT-09", q: "One solid cylinder A and another hollow cylinder B have the same mass and outer radii. Their moments of inertia satisfy:", opts: ["I_A = I_B", "I_A > I_B", "I_A < I_B", "Insufficient data"], ans: 2 },
+    { sub: "Physics", ch: "Rotational Motion", diff: "NEET", type: "NBT-09", q: "If the radius of gyration of a solid disc of mass 10 kg about an axis is 0.40 m, its moment of inertia is:", opts: ["1.6 kg m²", "3.2 kg m²", "6.4 kg m²", "9.5 kg m²"], ans: 0 },
+    { sub: "Physics", ch: "Rotational Motion", diff: "NEET", type: "NBT-09", q: "The magnitude of torque on a particle of mass 1 kg is 2.5 N-m about the origin. If force is 1 N and distance is 5 m, angle between force and position vector is:", opts: ["π/8", "π/4", "π/3", "π/6"], ans: 3 },
+    { sub: "Physics", ch: "Rotational Motion", diff: "NEET", type: "NBT-09", q: "Angular position is θ(t) = 2t³ - 6t². The torque on the wheel becomes zero at:", opts: ["t = 0.5 s", "t = 0.25 s", "t = 2 s", "t = 1 s"], ans: 3 },
+    { sub: "Physics", ch: "Rotational Motion", diff: "NEET", type: "NBT-09", q: "Angular momentum of a body is L = 5t² + 2t + 1 kg m²/s. Magnitude of torque at t = 1 s is:", opts: ["12 Nm", "10 Nm", "4 Nm", "Zero"], ans: 0 },
+    { sub: "Physics", ch: "Rotational Motion", diff: "NEET", type: "NBT-09", q: "If net external torque on a body is zero, which quantity remains conserved?", opts: ["potential energy", "linear momentum", "angular momentum", "angular impulse"], ans: 2 },
+    { sub: "Physics", ch: "Rotational Motion", diff: "NEET", type: "NBT-09", q: "A couple produces:", opts: ["Purely linear motion", "Purely rotational motion", "Linear and rotational motion", "Neither"], ans: 1 },
+    { sub: "Physics", ch: "Rotational Motion", diff: "NEET", type: "NBT-09", q: "The moment of inertia of a solid sphere of mass M and radius R about a diameter is:", opts: ["(2/5)MR²", "(1/2)MR²", "(3/5)MR²", "(1/3)MR²"], ans: 0 },
+    { sub: "Physics", ch: "Rotational Motion", diff: "NEET", type: "NBT-09", q: "Angular velocity varies as ω = 10t² + 15 rad/s. Angular acceleration at t = 1 s is:", opts: ["10 rad/s²", "20 rad/s²", "5 rad/s²", "Zero"], ans: 1 }
+  ],
+  "NBT : Classification of Elements and Periodicity in Properties": [
+    { sub: "Chemistry", ch: "Periodicity", diff: "NEET", type: "NBT-05", q: "Which one of the following statements related to the modern periodic table is incorrect?", opts: ["p-block has 6 columns", "d-block has 8 columns", "Each block has columns equal to max electrons in subshell", "Block indicates azimuthal quantum number l"], ans: 1 },
+    { sub: "Chemistry", ch: "Periodicity", diff: "NEET", type: "NBT-05", q: "The IE₁ (in kJ/mol) of Na, Mg, Al and Si respectively are:", opts: ["496, 577, 737, 786", "786, 737, 577, 496", "496, 577, 786, 737", "496, 737, 577, 786"], ans: 3 },
+    { sub: "Chemistry", ch: "Periodicity", diff: "NEET", type: "NBT-05", q: "In which arrangement is the order NOT correct?", opts: ["Increasing size: Al³⁺ < Mg²⁺ < Na⁺ < F⁻", "Increasing IE₁: B < C < N < O", "Increasing EA₁: I < Br < F < Cl", "Increasing metallic radius: Li < Na < K < Rb"], ans: 1 },
+    { sub: "Chemistry", ch: "Periodicity", diff: "NEET", type: "NBT-05", q: "The IUPAC name of an element with atomic number 119 is:", opts: ["Ununoctium", "Ununennium", "Unnilennium", "Unununnium"], ans: 1 },
+    { sub: "Chemistry", ch: "Periodicity", diff: "NEET", type: "NBT-05", q: "Which of the following elements is most electropositive?", opts: ["Li", "Cs", "Al", "I"], ans: 1 },
+    { sub: "Chemistry", ch: "Periodicity", diff: "NEET", type: "NBT-05", q: "Arrange N, O and S in order of decreasing electron affinity:", opts: ["S > O > N", "O > S > N", "N > O > S", "S > N > O"], ans: 0 },
+    { sub: "Chemistry", ch: "Periodicity", diff: "NEET", type: "NBT-05", q: "Which pair of elements belongs to the same period?", opts: ["Li and Mg", "C and P", "Na and Ca", "B and F"], ans: 3 },
+    { sub: "Chemistry", ch: "Periodicity", diff: "NEET", type: "NBT-05", q: "Which process involves absorption of energy (endothermic)?", opts: ["S(g) + e⁻ → S⁻(g)", "S⁻(g) + e⁻ → S²⁻(g)", "Cl(g) + e⁻ → Cl⁻(g)", "None of these"], ans: 1 }
+  ],
+  "NBT : Locomotion and Movement": [
+    { sub: "Zoology", ch: "Locomotion and Movement", diff: "NEET", type: "NBT-05", q: "From the list (Tibia, Ulna, Tarsals, Carpals, Patella, Femur), how many bones are found in the hind limb?", opts: ["Three", "Four", "Five", "Six"], ans: 1 },
+    { sub: "Zoology", ch: "Locomotion and Movement", diff: "NEET", type: "NBT-05", q: "Sutures found in cranium are which type of joint?", opts: ["Pivot joint", "Gliding joint", "Fibrous joint", "Cartilaginous joint"], ans: 2 },
+    { sub: "Zoology", ch: "Locomotion and Movement", diff: "NEET", type: "NBT-05", q: "Calcium ions bind with a subunit of which protein to remove masking of active sites for myosin?", opts: ["Troponin", "Tropomyosin", "Myosin", "All of these"], ans: 0 },
+    { sub: "Zoology", ch: "Locomotion and Movement", diff: "NEET", type: "NBT-05", q: "Cranium that protects the brain is made up of:", opts: ["9 bones", "18 bones", "28 bones", "8 bones"], ans: 3 },
+    { sub: "Zoology", ch: "Locomotion and Movement", diff: "NEET", type: "NBT-05", q: "The acetabulum is the cavity to which the:", opts: ["clavicle articulates.", "humerus articulates.", "thigh bone articulates.", "sternum articulates."], ans: 2 },
+    { sub: "Zoology", ch: "Locomotion and Movement", diff: "NEET", type: "NBT-05", q: "Sarcoplasmic reticulum is a storehouse of which ion?", opts: ["Ca²⁺", "Na⁺", "K⁺", "Fe²⁺"], ans: 0 },
+    { sub: "Zoology", ch: "Locomotion and Movement", diff: "NEET", type: "NBT-05", q: "Which muscular disorder is inherited?", opts: ["Botulism", "Tetany", "Muscular dystrophy", "Myasthenia gravis"], ans: 2 },
+    { sub: "Zoology", ch: "Locomotion and Movement", diff: "NEET", type: "NBT-05", q: "Gout happens due to accumulation of which crystals in joints?", opts: ["Glucose crystals", "Uric acid crystals", "Urea crystals", "Ammonia crystals"], ans: 1 },
+    { sub: "Zoology", ch: "Locomotion and Movement", diff: "NEET", type: "NBT-05", q: "Immediate source of energy for muscle contraction is:", opts: ["Glucose", "GTP", "Creatine phosphate", "ATP"], ans: 3 },
+    { sub: "Zoology", ch: "Locomotion and Movement", diff: "NEET", type: "NBT-05", q: "Each coxal bone is formed by fusion of:", opts: ["ilium, ischium, pubis", "ilium, sacrum, pubis", "ilium, sacrum, coccyx", "ilium, sacrum, ischium"], ans: 0 }
+  ],
+  "NBT : Centre of mass and System of Particles": [
+    { sub: "Physics", ch: "Centre of Mass", diff: "NEET", type: "NBT-08", q: "For a non-uniform thin rod of length L with λ = λ₀x, distance of centre of mass from the origin is:", opts: ["L/2", "2L/3", "L/4", "L/5"], ans: 1 },
+    { sub: "Physics", ch: "Centre of Mass", diff: "NEET", type: "NBT-08", q: "For which of the following does the centre of mass lie outside the body?", opts: ["A pencil", "A shotput", "A dice", "A bangle"], ans: 3 },
+    { sub: "Physics", ch: "Centre of Mass", diff: "NEET", type: "NBT-08", q: "An object of mass 10 kg at rest explodes into ratio 1:4. If the 8 kg fragment moves at 2 m/s, KE of the 2 kg fragment is:", opts: ["32 J", "64 J", "128 J", "16 J"], ans: 1 },
+    { sub: "Physics", ch: "Centre of Mass", diff: "NEET", type: "NBT-08", q: "A particle of mass m is thrown horizontally and another of 2m vertically upward. Acceleration of centre of mass is:", opts: ["g", "9g/3", "2g/3", "g/2"], ans: 0 },
+    { sub: "Physics", ch: "Centre of Mass", diff: "NEET", type: "NBT-08", q: "A billiard ball at 5 m/s collides elastically with an identical ball at rest. If the first stops, the second moves at:", opts: ["10 m/s", "5 m/s", "2.5 m/s", "1.0 m/s"], ans: 1 },
+    { sub: "Physics", ch: "Centre of Mass", diff: "NEET", type: "NBT-08", q: "Two blocks of 10 kg and 4 kg are connected by a spring. Impulse gives 14 m/s to the heavier block. Velocity of COM is:", opts: ["4 m/s", "10 m/s", "14 m/s", "6 m/s"], ans: 1 },
+    { sub: "Physics", ch: "Centre of Mass", diff: "NEET", type: "NBT-08", q: "Two particles of 1 kg and 2 kg are at x = 0 m and x = 3 m. Position of COM from 1 kg is:", opts: ["1 m", "2 m", "2.2 m", "2.4 m"], ans: 1 },
+    { sub: "Physics", ch: "Centre of Mass", diff: "NEET", type: "NBT-08", q: "Distance of centre of mass of a uniform solid hemisphere of radius r from centre of its base is:", opts: ["r/2", "r/6", "r/8", "3r/8"], ans: 3 }
+  ],
+  "NBT : Structure of Atom": [
+    { sub: "Chemistry", ch: "Structure of Atom", diff: "NEET", type: "NBT-09", q: "Which transition has the minimum wavelength?", opts: ["n₄ → n₁", "n₂ → n₁", "n₄ → n₂", "n₃ → n₁"], ans: 0 },
+    { sub: "Chemistry", ch: "Structure of Atom", diff: "NEET", type: "NBT-09", q: "Energy of 8000 Å radiation is E₁ and of 16000 Å is E₂. Relation between them:", opts: ["E₁ = 6E₂", "E₁ = 2E₂", "E₁ = 4E₂", "E₁ = E₂/2"], ans: 1 },
+    { sub: "Chemistry", ch: "Structure of Atom", diff: "NEET", type: "NBT-09", q: "Radius of third orbit of He⁺ atom is:", opts: ["1.2805 Å", "23.805 Å", "238.05 Å", "2.3805 Å"], ans: 3 },
+    { sub: "Chemistry", ch: "Structure of Atom", diff: "NEET", type: "NBT-09", q: "Splitting of spectral lines under the influence of an electric field is called:", opts: ["Zeeman effect", "Stark effect", "Work function", "Black body radiation"], ans: 1 },
+    { sub: "Chemistry", ch: "Structure of Atom", diff: "NEET", type: "NBT-09", q: "Which scientist developed the plum-pudding model of the atom?", opts: ["John Dalton", "Robert Millikan", "J.J. Thomson", "Ernest Rutherford"], ans: 2 },
+    { sub: "Chemistry", ch: "Structure of Atom", diff: "NEET", type: "NBT-09", q: "Which particle is NOT deflected in a magnetic field?", opts: ["Electron", "Neutron", "Proton", "α-particle"], ans: 1 },
+    { sub: "Chemistry", ch: "Structure of Atom", diff: "NEET", type: "NBT-09", q: "Ionisation energy of H is 13.6 eV. Ionisation energy of He⁺ is:", opts: ["64.2 eV", "122.4 eV", "14.4 eV", "54.4 eV"], ans: 3 },
+    { sub: "Chemistry", ch: "Structure of Atom", diff: "NEET", type: "NBT-09", q: "Which series of hydrogen spectrum falls in the visible region?", opts: ["Brackett", "Lyman", "Balmer", "Paschen"], ans: 2 }
+  ],
+  "NBT : Chemical Kinetics": [
+    { sub: "Chemistry", ch: "Chemical Kinetics", diff: "NEET", type: "NBT-08", q: "The rate constant of an nth order reaction has units:", opts: ["L^(1-n) mol^(1-n) s⁻¹", "mol^(n-1) L^(1-n) s⁻¹", "mol^(1-n) L^(n-1) s⁻¹", "None"], ans: 2 },
+    { sub: "Chemistry", ch: "Chemical Kinetics", diff: "NEET", type: "NBT-08", q: "An exothermic reaction A → B has Ea = 17 kJ/mol and ΔH = -40 kJ/mol. Ea for reverse reaction B → A is:", opts: ["75 kJ/mol", "67 kJ/mol", "57 kJ/mol", "17 kJ/mol"], ans: 2 },
+    { sub: "Chemistry", ch: "Chemical Kinetics", diff: "NEET", type: "NBT-08", q: "If half-life of a first-order reaction is 10 min, time for 87.5% consumption is:", opts: ["30 min", "25 min", "60 min", "20 min"], ans: 0 },
+    { sub: "Chemistry", ch: "Chemical Kinetics", diff: "NEET", type: "NBT-08", q: "The acidic hydrolysis of ester is:", opts: ["Pseudo 1st order", "2nd order", "Trimolecular", "All of these"], ans: 0 },
+    { sub: "Chemistry", ch: "Chemical Kinetics", diff: "NEET", type: "NBT-08", q: "Reaction A → B is second order. Doubling [A] increases rate by factor of:", opts: ["1/4", "1/2", "2", "4"], ans: 3 },
+    { sub: "Chemistry", ch: "Chemical Kinetics", diff: "NEET", type: "NBT-08", q: "When temperature changes from 293 K to 313 K, rate of reaction approximately:", opts: ["Remains same", "Gets halved", "Gets doubled", "Gets quadrupled"], ans: 3 },
+    { sub: "Chemistry", ch: "Chemical Kinetics", diff: "NEET", type: "NBT-08", q: "A first-order reaction is 75% complete in 32 min. 50% completion takes:", opts: ["16 min", "8 min", "4 min", "32 min"], ans: 0 },
+    { sub: "Chemistry", ch: "Chemical Kinetics", diff: "NEET", type: "NBT-08", q: "Which statement for order of a reaction is incorrect?", opts: ["Determined experimentally", "Not influenced by stoichiometry", "Sum of concentration powers", "Always a whole number"], ans: 3 }
+  ],
+  "NBT : Electrochemistry": [
+    { sub: "Chemistry", ch: "Electrochemistry", diff: "NEET", type: "NBT-07", q: "Moles of electrons required to deposit 1 gm equivalent of Al (at. wt. = 27) from AlCl₃ solution:", opts: ["3", "1", "4", "2"], ans: 1 },
+    { sub: "Chemistry", ch: "Electrochemistry", diff: "NEET", type: "NBT-07", q: "Which is the strongest reducing agent among Zn (-0.762 V), Cr (-0.740 V), H₂ (0.00 V), Fe²⁺ (+0.770 V)?", opts: ["Zn(s)", "Cr(s)", "H₂(g)", "Fe²⁺(aq)"], ans: 0 },
+    { sub: "Chemistry", ch: "Electrochemistry", diff: "NEET", type: "NBT-07", q: "Which property is NOT matched correctly with its unit?", opts: ["Molar conductance = S m² mol⁻¹", "Cell constant = m⁻¹", "Specific conductance = S m²", "Equivalent conductance = S m² eq⁻¹"], ans: 2 },
+    { sub: "Chemistry", ch: "Electrochemistry", diff: "NEET", type: "NBT-07", q: "For Zn|Zn²⁺||Cu²⁺|Cu, if both [Zn²⁺] and [Cu²⁺] are doubled, EMF of cell:", opts: ["Doubles", "Reduces to half", "Remains same", "Becomes zero"], ans: 2 },
+    { sub: "Chemistry", ch: "Electrochemistry", diff: "NEET", type: "NBT-07", q: "When the salt bridge is removed from a cell, the cell voltage:", opts: ["does not change", "increases to max", "decreases to half", "drops to zero"], ans: 3 },
+    { sub: "Chemistry", ch: "Electrochemistry", diff: "NEET", type: "NBT-07", q: "An example of a simple fuel cell is:", opts: ["Lead storage battery", "H₂-O₂ cell", "Daniell cell", "Leclanche cell"], ans: 1 },
+    { sub: "Chemistry", ch: "Electrochemistry", diff: "NEET", type: "NBT-07", q: "At equilibrium in an electrochemical cell:", opts: ["E°_cell = 0, ΔG° = 0", "E_cell = 0, ΔG = 0", "E°_cell = 0, ΔG = 0", "E°_cell = 0, ΔG = 1"], ans: 1 },
+    { sub: "Chemistry", ch: "Electrochemistry", diff: "NEET", type: "NBT-07", q: "Electricity required to produce 12.7 g of Cu (63.5 u) from CuSO₄ using inert electrodes:", opts: ["0.2 F", "0.4 F", "0.6 F", "0.8 F"], ans: 1 }
+  ],
+  "NBT : Excretory Products and their Elimination": [
+    { sub: "Zoology", ch: "Excretory Products", diff: "NEET", type: "NBT-04", q: "Which structure is NOT situated in the cortical region of the kidney?", opts: ["Malpighian corpuscle", "PCT", "DCT", "Loop of Henle"], ans: 3 },
+    { sub: "Zoology", ch: "Excretory Products", diff: "NEET", type: "NBT-04", q: "Increase in sodium reabsorption in DCT is due to:", opts: ["increase in aldosterone levels", "increase in ANF levels", "decrease in aldosterone levels", "decrease in ADH levels"], ans: 0 },
+    { sub: "Zoology", ch: "Excretory Products", diff: "NEET", type: "NBT-04", q: "Podocytes are:", opts: ["endothelial cells of glomerulus", "endothelial cells of Bowman's capsule", "epithelial cells of Bowman's capsule", "epithelial cells of glomerulus"], ans: 2 },
+    { sub: "Zoology", ch: "Excretory Products", diff: "NEET", type: "NBT-04", q: "Our lungs can remove how much CO₂ per minute?", opts: ["500 mL", "100 mL", "1000 mL", "200 mL"], ans: 3 },
+    { sub: "Zoology", ch: "Excretory Products", diff: "NEET", type: "NBT-04", q: "GFR of a healthy human being is:", opts: ["125 L/day", "125 mL/day", "180 L/day", "130 mL/day"], ans: 2 },
+    { sub: "Zoology", ch: "Excretory Products", diff: "NEET", type: "NBT-04", q: "Order of toxicity (lower to higher):", opts: ["Uric acid < Urea < Ammonia", "Uric acid < Ammonia < Urea", "Urea < Uric acid < Ammonia", "Ammonia < Urea < Uric acid"], ans: 0 },
+    { sub: "Zoology", ch: "Excretory Products", diff: "NEET", type: "NBT-04", q: "Ultimate treatment in correction of acute renal failures is:", opts: ["hemodialysis", "antibiotic treatment", "kidney transplant", "radiation therapy"], ans: 2 },
+    { sub: "Zoology", ch: "Excretory Products", diff: "NEET", type: "NBT-04", q: "On average, how much urea is excreted out per day?", opts: ["25–30 gm", "40–45 gm", "10–12 gm", "50–55 gm"], ans: 0 }
+  ],
+  "NBT : Plant Kingdom": [
+    { sub: "Botany", ch: "Plant Kingdom", diff: "NEET", type: "NBT-04", q: "Phylogenetic system of classification is based on:", opts: ["morphological features", "evolutionary relationships", "chemical constituents", "cytological information"], ans: 1 },
+    { sub: "Botany", ch: "Plant Kingdom", diff: "NEET", type: "NBT-04", q: "Zoospores in algae are a type of:", opts: ["motile sexual spores", "non-motile sexual spores", "motile asexual spores", "non-motile asexual spores"], ans: 2 },
+    { sub: "Botany", ch: "Plant Kingdom", diff: "NEET", type: "NBT-04", q: "First terrestrial plants to possess vascular tissues are:", opts: ["bryophytes", "pteridophytes", "gymnosperms", "angiosperms"], ans: 1 },
+    { sub: "Botany", ch: "Plant Kingdom", diff: "NEET", type: "NBT-04", q: "Agar used in preparations of ice-creams is obtained from:", opts: ["Gelidium and Gracilaria", "Porphyra and Gracilaria", "Gelidium and Porphyra", "Gelidium and Sargassum"], ans: 0 },
+    { sub: "Botany", ch: "Plant Kingdom", diff: "NEET", type: "NBT-04", q: "Which genera of pteridophytes are heterosporous?", opts: ["Selaginella and Lycopodium", "Equisetum and Salvinia", "Selaginella and Salvinia", "Equisetum and Adiantum"], ans: 2 },
+    { sub: "Botany", ch: "Plant Kingdom", diff: "NEET", type: "NBT-04", q: "One of the tallest tree species of gymnosperms is:", opts: ["Cycas", "Pinus", "Cedrus", "Sequoia"], ans: 3 },
+    { sub: "Botany", ch: "Plant Kingdom", diff: "NEET", type: "NBT-04", q: "Carrageen is produced by members of:", opts: ["red algae", "green algae", "brown algae", "mosses"], ans: 0 },
+    { sub: "Botany", ch: "Plant Kingdom", diff: "NEET", type: "NBT-04", q: "Pollination in gymnosperms takes place through:", opts: ["water", "insects", "wind", "animals"], ans: 2 }
+  ]
+};
+
+function getUploadedTests() {
+  if (!state.uploadedTests) state.uploadedTests = { aits: [], pt: [], st: [] };
+  return state.uploadedTests;
+}
+
+function getTestHistory() {
+  if (!state.testHistory) state.testHistory = {};
+  return state.testHistory;
+}
+
+function recordTestAttempt(testName, score, maxScore, correct, wrong, unatt) {
+  const hist = getTestHistory();
+  if (!hist[testName]) hist[testName] = [];
+  hist[testName].push({
+    attempt: hist[testName].length + 1,
+    score,
+    maxScore,
+    correct,
+    wrong,
+    unatt,
+    date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+  });
+  saveState();
+  renderTestsSection();
+  renderStatsSection();
+}
+
+function formatAttemptsInline(testName) {
+  const list = getTestHistory()[testName];
+  if (!list || !list.length) return "";
+  return `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;">` +
+    list.map(a => `<span style="font-size:10.5px;font-weight:800;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;padding:2px 7px;border-radius:99px;">Attempt ${a.attempt}: ${a.score}/${a.maxScore}</span>`).join("") +
+    `</div>`;
+}
+
+function renderStatsSection() {
+  const hist = getTestHistory();
+  const testNames = Object.keys(hist);
+  let totalAttempts = 0, totalScore = 0, totalMax = 0;
+  testNames.forEach(n => {
+    hist[n].forEach(a => {
+      totalAttempts++;
+      totalScore += a.score;
+      totalMax += a.maxScore;
+    });
+  });
+  const avgPct = totalMax > 0 ? Math.round((totalScore / totalMax) * 100) : 0;
+
+  let position = "Starter 🌱";
+  if (totalAttempts > 0) {
+    if (avgPct >= 85) position = "AIIMS Topper Zone 🏆";
+    else if (avgPct >= 70) position = "GMC Selection Zone 🔥";
+    else if (avgPct >= 50) position = "Strong Contender ⚡";
+    else position = "Keep Pushing 💪";
+  }
+
+  const doneLiveClasses = state.routine.filter(s => s.type === "class" && s.done).length;
+  const totalLiveClasses = state.routine.filter(s => s.type === "class").length;
+  const lecDone = state.chapters.filter(c => c.boxes && c.boxes[0] === 1).length;
+  const totalChapters = state.chapters.length;
+
+  const badge = document.getElementById("statsRankBadge");
+  if (badge) badge.textContent = position;
+
+  const sumGrid = document.getElementById("statsSummaryGrid");
+  if (sumGrid) {
+    sumGrid.innerHTML = `
+      <div class="stat-pill"><div class="lbl">Unique Tests Given</div><div class="val">${testNames.length} Tests</div></div>
+      <div class="stat-pill"><div class="lbl">Total Attempts</div><div class="val">${totalAttempts} Attempts</div></div>
+      <div class="stat-pill"><div class="lbl">Average Score</div><div class="val">${avgPct}%</div></div>
+      <div class="stat-pill"><div class="lbl">Current Position</div><div class="val">${position}</div></div>
+      <div class="stat-pill"><div class="lbl">Today's Live Classes</div><div class="val">${doneLiveClasses} / ${totalLiveClasses}</div></div>
+      <div class="stat-pill"><div class="lbl">Chapters Lectures Done</div><div class="val">${lecDone} / ${totalChapters}</div></div>
+    `;
+  }
+
+  const histEl = document.getElementById("statsTestHistory");
+  if (histEl) {
+    if (!testNames.length) {
+      histEl.innerHTML = `<div class="test-item" style="justify-content:center;color:var(--muted);font-size:12.5px;font-weight:700;">Abhi tak koi test attempt nahi hua hai. Tests tab se CBT start karo!</div>`;
+    } else {
+      histEl.innerHTML = testNames.map(name => `
+        <div class="test-item">
+          <div style="flex:1;">
+            <strong>${escapeHtml(name)}</strong>
+            ${formatAttemptsInline(name)}
+          </div>
+        </div>
+      `).join("");
+    }
+  }
+
+  const classEl = document.getElementById("statsClassSummary");
+  if (classEl) {
+    const classPct = totalLiveClasses > 0 ? Math.round((doneLiveClasses / totalLiveClasses) * 100) : 0;
+    const lecPct = totalChapters > 0 ? Math.round((lecDone / totalChapters) * 100) : 0;
+    classEl.innerHTML = `
+      <div class="tracker-item">
+        <div class="tracker-head"><strong>Today's Live Classes</strong><span class="progress-tag">${doneLiveClasses}/${totalLiveClasses}</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${classPct}%"></div></div>
+      </div>
+      <div class="tracker-item">
+        <div class="tracker-head"><strong>7-Box Lectures Completed</strong><span class="progress-tag">${lecDone}/${totalChapters}</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${lecPct}%"></div></div>
+      </div>
+    `;
+  }
+}
+
+const YAKEEN_TESTS = {
+  aits: [
+    { name: "AITS - 01", date: "13/09/2026", sub: "PCB", syllabus: "Complete Physics, Chemistry, Botany & Zoology (AITS-01)" }
+  ],
+  pt: [
+    { name: "Practice Test - 01", date: "19/07/2026", sub: "PCB", syllabus: "Basic Maths & Calculus • Some Basic Concept of Chemistry • Cell - The Unit of Life • Structural Organization in Animals" },
+    { name: "Practice Test - 02", date: "02/08/2026", sub: "PCB", syllabus: "Vectors • Some Basic Concept of Chemistry • Cell - The Unit of Life • Structural Organization in Animals (Frog)" },
+    { name: "Practice Test - 03", date: "16/08/2026", sub: "PCB", syllabus: "Practice Test 03 Syllabus (PCB)" },
+    { name: "Practice Test - 04", date: "30/08/2026", sub: "PCB", syllabus: "Practice Test 04 Syllabus (PCB)" },
+    { name: "Rank Booster Test - 01", date: "RBT-01", sub: "PCB", syllabus: "Rank Booster Test 01 Syllabus (PCB)" },
+    { name: "Rank Booster Test - 02", date: "RBT-02", sub: "PCB", syllabus: "Rank Booster Test 02 Syllabus (PCB)" }
+  ]
+};
+
+const NBT_TEST_SERIES = Object.keys(NBT_PAPERS).map((title, i) => {
+  const first = NBT_PAPERS[title][0] || {};
+  const sub = first.sub === "Botany" || first.sub === "Zoology" ? "Biology" : (first.sub || "All");
+  return {
+    id: "nbt_" + i,
+    title,
+    sub,
+    date: first.type || "NBT",
+    mins: 60,
+    syllabus: `${first.ch || title} (${NBT_PAPERS[title].length} Questions)`
+  };
+});
+
+function launchNbtPaper(id) {
+  const p = NBT_TEST_SERIES.find(x => x.id === id);
+  if (p) launchPresetTest(p.title, p.sub, p.mins);
+}
+
+function renderTestsSection() {
+  populateTestChapters();
+  const ut = getUploadedTests();
+  const filterRow = document.getElementById("nbtSubjectFilters");
+  if (filterRow) {
+    const subs = ["All", "Physics", "Chemistry", "Biology"];
+    filterRow.innerHTML = subs.map(s => `
+      <button class="filter-pill ${selectedNbtSubject === s ? "active" : ""}" onclick="selectedNbtSubject='${s}';renderTestsSection();">${s}</button>
+    `).join("");
+  }
+
+  const renderList = (arr, uploadedArr, id, cat) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const combined = [
+      ...(uploadedArr || []).map((t, i) => ({ ...t, _isUp: true, _idx: i })),
+      ...(arr || []).map(t => ({ ...t, _isUp: false }))
+    ];
+    if (!combined.length) {
+      el.innerHTML = `<div class="test-item" style="justify-content:center;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;">📄 Is section mein koi test PDF upload nahi hua hai — upar se PDF upload karo aur direct CBT start karo!</div>`;
+      return;
+    }
+    el.innerHTML = combined.map(t => `
+      <div class="test-item">
+        <div style="flex:1;min-width:190px;">
+          <strong>${escapeHtml(t.name)}</strong>
+          <small>${escapeHtml(t.syllabus)}</small>
+          <span class="test-date-pill">${escapeHtml(t.date)} • ${escapeHtml(t.sub)}</span>
+          ${formatAttemptsInline(t.name)}
+        </div>
+        <button class="btn" onclick="${t._isUp ? `launchUploadedCbt('${cat}',${t._idx})` : `launchPresetTest('${escapeHtml(t.name)}','${t.sub}',30)`}">Start CBT →</button>
+      </div>
+    `).join("");
+  };
+  renderList(YAKEEN_TESTS.aits, ut.aits, "aitsList", "aits");
+  renderList(YAKEEN_TESTS.pt, ut.pt, "ptList", "pt");
+
+  const stEl = document.getElementById("stList");
+  if (stEl) {
+    const filtered = NBT_TEST_SERIES.filter(p => selectedNbtSubject === "All" || p.sub === selectedNbtSubject);
+    const upSt = (ut.st || []).map((t, i) => `
+      <div class="test-item">
+        <div style="flex:1;min-width:190px;">
+          <strong>${escapeHtml(t.name)}</strong>
+          <small>${escapeHtml(t.syllabus)}</small>
+          <span class="test-date-pill">${escapeHtml(t.date)} • ${escapeHtml(t.sub)}</span>
+          ${formatAttemptsInline(t.name)}
+        </div>
+        <button class="btn" onclick="launchUploadedCbt('st',${i})">Start CBT →</button>
+      </div>
+    `).join("");
+    stEl.innerHTML = upSt + filtered.map(p => `
+      <div class="test-item">
+        <div style="flex:1;min-width:190px;">
+          <strong>${escapeHtml(p.title)}</strong>
+          <small>${escapeHtml(p.syllabus)}</small>
+          <span class="test-date-pill">${escapeHtml(p.date)} • ${escapeHtml(p.sub)} • ${p.mins} min</span>
+          ${formatAttemptsInline(p.title)}
+        </div>
+        <button class="btn" onclick="launchNbtPaper('${p.id}')">Start CBT →</button>
+      </div>
+    `).join("");
+  }
+}
+
+function renderCbtQuestion() {
+  const q = cbt.qs[cbt.idx];
+  document.getElementById("cbtQNum").textContent = `Question ${cbt.idx + 1} of ${cbt.qs.length}`;
+  document.getElementById("cbtQMeta").textContent = `${q.sub} • ${q.ch} • ${q.diff} • ${q.type}`;
+  document.getElementById("cbtQText").textContent = q.q;
+  const chosen = cbt.ans[cbt.idx];
+  document.getElementById("cbtOptions").innerHTML = q.opts.map((o, oi) => `
+    <div class="cbt-opt ${chosen === oi ? "selected" : ""}" onclick="selectCbtOpt(${oi})">
+      <strong>(${String.fromCharCode(65 + oi)})</strong> <span>${escapeHtml(o)}</span>
+    </div>
+  `).join("");
+  document.getElementById("cbtPalette").innerHTML = cbt.qs.map((_, qi) => {
+    const st = cbt.status[qi] || "";
+    return `<button class="pal-btn ${st} ${qi === cbt.idx ? "cur" : ""}" onclick="jumpCbt(${qi})">${qi + 1}</button>`;
+  }).join("");
+}
+
+function selectCbtOpt(oi) {
+  cbt.ans[cbt.idx] = oi;
+  renderCbtQuestion();
+}
+function cbtSaveNext() {
+  cbt.status[cbt.idx] = cbt.ans[cbt.idx] !== undefined ? "ans" : "notans";
+  if (cbt.idx < cbt.qs.length - 1) {
+    cbt.idx++;
+    if (!cbt.status[cbt.idx]) cbt.status[cbt.idx] = "notans";
+  }
+  renderCbtQuestion();
+}
+function cbtMarkReview() {
+  cbt.status[cbt.idx] = "rev";
+  if (cbt.idx < cbt.qs.length - 1) cbt.idx++;
+  renderCbtQuestion();
+}
+function cbtClear() {
+  delete cbt.ans[cbt.idx];
+  cbt.status[cbt.idx] = "notans";
+  renderCbtQuestion();
+}
+function jumpCbt(qi) {
+  cbt.idx = qi;
+  if (!cbt.status[qi]) cbt.status[qi] = "notans";
+  renderCbtQuestion();
+}
+function submitCbtTest() {
+  clearInterval(cbt.timer);
+  let correct = 0, wrong = 0, unatt = 0;
+  cbt.qs.forEach((q, i) => {
+    if (cbt.ans[i] === undefined) unatt++;
+    else if (cbt.ans[i] === q.ans) correct++;
+    else wrong++;
+  });
+  const score = correct * 4 - wrong;
+  const maxScore = cbt.qs.length * 4;
+  const testName = document.getElementById("cbtTitle").textContent || "Mock Test";
+  recordTestAttempt(testName, score, maxScore, correct, wrong, unatt);
+  const attemptsCount = (getTestHistory()[testName] || []).length;
+  document.getElementById("cbtBody").style.display = "none";
+  const res = document.getElementById("cbtResult");
+  res.style.display = "block";
+  res.innerHTML = `
+    <h2 style="font-size:20px;margin-bottom:8px;">📊 Test Result — Attempt ${attemptsCount}</h2>
+    <div style="font-size:40px;font-weight:900;color:var(--primary);margin:10px 0;">${score} / ${maxScore}</div>
+    <p class="sub">✅ Correct: <b>${correct}</b> &nbsp;|&nbsp; ❌ Wrong: <b>${wrong}</b> &nbsp;|&nbsp; ⚪ Unattempted: <b>${unatt}</b></p>
+    <div style="margin:10px 0;">${formatAttemptsInline(testName)}</div>
+    <button class="btn" style="margin-top:12px;" onclick="closeCbt()">Back to Tests</button>
+  `;
+}
+function closeCbt() {
+  clearInterval(cbt.timer);
+  document.getElementById("cbtOverlay").classList.remove("open");
+}
+init();
+</script>
+</body>
+</html>
